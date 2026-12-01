@@ -153,7 +153,7 @@ function ContextWindow({ useProjection, useSession, useAccess, sessionId, openDe
   const measured = rows.filter(row => row.id !== 'free' && (row.tokens ?? 0) > 0)
   const totalEstimate = measured.reduce((sum, row) => sum + (row.tokens ?? 0), 0)
   const segments = totalEstimate > 0 ? measured.map(row => ({ ...row, width: occupancy * (row.tokens ?? 0) / totalEstimate }))
-    : [{ id: 'used', color: '#257de0', width: occupancy }]
+    : [{ id: 'used', color: 'var(--claude-accent, #a2674d)', width: occupancy }]
   const estimated = pressure?.projectedTokens !== undefined && pressure.projectedTokens !== pressure.pressureTokens
   const summary = `${estimated ? '≈' : ''}${compact(used)} / ${compact(capacity)} (${reading})`
   const compactDisabled = !canExecute || sessionRunning || compactStatus?.kind === 'running'

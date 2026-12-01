@@ -5,12 +5,13 @@ html[data-dsh-claude-ui] [data-content-phase='active'] [data-composer-card][data
   gap: 4px;
   border: 0;
   border-radius: 16px;
-  background: color-mix(in srgb, var(--claude-surface-muted) 34%, var(--claude-surface-raised));
-  box-shadow: 0 0 0 1px var(--claude-border), 0 2px 6px var(--claude-shadow-color);
+  background: color-mix(in srgb, var(--claude-surface-muted) 36%, var(--claude-surface-raised));
+  box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 0 0 1px var(--claude-border), 0 4px 16px -3px var(--claude-shadow-color);
+  transition: box-shadow 180ms var(--claude-ease-out);
 }
 
 html[data-dsh-claude-ui] [data-content-phase='active'] [data-composer-card][data-claude-composer-v2]:has([data-composer-input]:focus) {
-  box-shadow: 0 0 0 1px var(--claude-border-strong), 0 2px 6px var(--claude-shadow-color);
+  box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 0 0 1px var(--claude-border-strong), 0 6px 20px -3px var(--claude-shadow-color);
 }
 
 html[data-dsh-claude-ui] [data-content-phase='active'] [data-claude-composer-v2] > [data-input-scroll] {
@@ -37,7 +38,7 @@ html[data-dsh-claude-ui] [data-content-phase='active'] [data-claude-composer-v2]
 html[data-dsh-claude-ui] [data-content-phase='active'] [data-claude-composer-v2] > [data-input-scroll] + div {
   min-height: 28px;
   padding: 0 8px;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
   /* Keep absolute buttons anchored to the card, not the row's containment box.
      The native measured model collapse and flex wrapping still own overflow. */
@@ -45,17 +46,29 @@ html[data-dsh-claude-ui] [data-content-phase='active'] [data-claude-composer-v2]
 }
 
 html[data-dsh-claude-ui] [data-content-phase='active'] [data-claude-composer-v2] > [data-input-scroll] + div > div:first-child {
-  column-gap: 4px;
+  column-gap: 2px;
+}
+
+/* Compact tool buttons inside the composer row so more native/plugin tools stay visible on one line. */
+html[data-dsh-claude-ui] [data-content-phase='active'] [data-claude-composer-v2] > [data-input-scroll] + div > div:first-child > button:not([aria-haspopup='listbox']) {
+  min-height: 26px;
+  padding-inline: 7px;
+  border-radius: 7px;
+  transition: background-color 140ms var(--claude-ease-out), color 140ms var(--claude-ease-out), transform 110ms var(--claude-ease-out);
+}
+
+html[data-dsh-claude-ui] [data-content-phase='active'] [data-claude-composer-v2] > [data-input-scroll] + div > div:first-child > button:not([aria-haspopup='listbox']):active:not(:disabled) {
+  transform: scale(0.96);
 }
 
 /* The native row uses column-gap when deciding whether to show the model
-   label. Include the space occupied by the icon-only statistics. */
+   label. Include the tightened space occupied by the icon-only statistics. */
 html[data-dsh-claude-ui] [data-content-phase='active'] [data-claude-composer-v2]:has(+ [data-composer-dock] [data-composer-stat]) > [data-input-scroll] + div {
-  column-gap: 48px;
+  column-gap: 36px;
 }
 
 html[data-dsh-claude-ui] [data-content-phase='active'] [data-claude-composer-v2]:has(+ [data-composer-dock] [data-composer-stat='activity']):has(+ [data-composer-dock] [data-composer-stat='usage']) > [data-input-scroll] + div {
-  column-gap: 80px;
+  column-gap: 64px;
 }
 
 /* Only the native + trigger leaves the measured tools row. Extension controls,
@@ -68,6 +81,7 @@ html[data-dsh-claude-ui] [data-content-phase='active'] [data-claude-composer-v2]
   border-radius: 10px;
   background: var(--claude-surface-muted);
   color: var(--claude-secondary);
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 /* canCompact accepts exactly one direct native primary button. It never drops
@@ -81,6 +95,7 @@ html[data-dsh-claude-ui] [data-content-phase='active'] [data-claude-composer-v2]
   border-radius: 10px;
   background: var(--claude-accent);
   color: var(--claude-on-accent);
+  transition: background-color 140ms var(--claude-ease-out), color 140ms var(--claude-ease-out), transform 130ms var(--claude-ease-spring), box-shadow 160ms var(--claude-ease-out);
 }
 
 html[data-dsh-claude-ui] [data-content-phase='active'] [data-claude-composer-v2] > [data-input-scroll] + div > div:last-child > button:disabled:not([data-sending]) {
@@ -89,11 +104,19 @@ html[data-dsh-claude-ui] [data-content-phase='active'] [data-claude-composer-v2]
   color: var(--claude-muted);
 }
 
+html[data-dsh-claude-ui] [data-content-phase='active'] [data-claude-composer-v2] > [data-input-scroll] + div > div:first-child > button[aria-haspopup='listbox']:active:not(:disabled),
+html[data-dsh-claude-ui] [data-content-phase='active'] [data-claude-composer-v2] > [data-input-scroll] + div > div:last-child > button:active:not(:disabled) {
+  transform: scale(0.93);
+}
+
 @media (hover: hover) {
   html[data-dsh-claude-ui] [data-content-phase='active'] [data-claude-composer-v2] > [data-input-scroll] + div > div:last-child > button:hover:not(:disabled) {
     background: var(--claude-accent-hover);
+    transform: translateY(-0.5px);
+    box-shadow: 0 3px 10px -2px color-mix(in srgb, var(--claude-accent) 45%, transparent);
   }
   html[data-dsh-claude-ui] [data-content-phase='active'] [data-claude-composer-v2] > [data-input-scroll] + div > div:first-child > button[aria-haspopup='listbox']:hover:not(:disabled) {
     background: var(--claude-selection);
+    color: var(--claude-ink);
   }
 }

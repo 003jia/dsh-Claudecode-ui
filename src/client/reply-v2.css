@@ -55,13 +55,29 @@ html[data-dsh-claude-ui] [data-conversation-content] [data-turn-process] {
   color: var(--claude-secondary);
 }
 
-/* File cards remain native actions; only their visual weight changes. */
+/* File cards remain native actions; refined into compact pills so more deliverables fit per row. */
 html[data-dsh-claude-ui] [data-conversation-content] [data-slot='conversation.chat.turnTail']
   :is([data-changed-files] > button:first-child, [data-changed-files][data-single='true'] > span:first-child > button, [data-presented-file]) {
-  min-height: 42px;
-  padding: 7px 12px;
+  min-height: 30px;
+  padding: 4px 10px;
   border-radius: 8px;
   background: var(--claude-surface-raised);
+  box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 1px 2px var(--claude-shadow-color);
+  transition: transform 150ms var(--claude-ease-out), border-color 150ms var(--claude-ease-out), background-color 150ms var(--claude-ease-out), box-shadow 150ms var(--claude-ease-out);
+}
+
+@media (hover: hover) {
+  html[data-dsh-claude-ui] [data-conversation-content] [data-slot='conversation.chat.turnTail']
+    :is([data-changed-files] > button:first-child, [data-changed-files][data-single='true'] > span:first-child > button, [data-presented-file]):hover {
+    transform: translateY(-1px);
+    border-color: var(--claude-border-strong);
+    box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 3px 10px -2px var(--claude-shadow-color);
+  }
+}
+
+html[data-dsh-claude-ui] [data-conversation-content] [data-slot='conversation.chat.turnTail']
+  :is([data-changed-files] > button:first-child, [data-changed-files][data-single='true'] > span:first-child > button, [data-presented-file]):active {
+  transform: scale(0.98);
 }
 
 html[data-dsh-claude-ui] [data-conversation-content] [data-slot='conversation.chat.turnTail']

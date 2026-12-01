@@ -95,39 +95,59 @@ function Dropdown({ usePreferences, useModeCatalog, saveMode, loadModes, selectP
   return <>
     <Menu open={open} onClose={() => { setOpen(false) }} portal minWidthFromAnchor compact
       className={css.anchor} listClassName={css.menu}
-      anchor={<button type="button" className={css.trigger} data-dsh-claude-mode-trigger={home ? undefined : ''}
+      anchor={<button type="button" className={home ? `${css.trigger} ${css.homeTrigger}` : css.trigger} data-dsh-claude-mode-trigger={home ? undefined : ''}
         data-dsh-claude-home-mode-trigger={home ? '' : undefined}
         title={`${t('label')}：${label}`}
         aria-label={`${t('label')}：${label}`} aria-haspopup="menu" aria-expanded={open}
         aria-disabled={state.busy || undefined} aria-busy={state.busy}
         onClick={() => { if (!state.busy) { setOpen(!open); if (!open) void loadModes() } }}>
-        <Glyph kind={state.current === 'cordis' ? 'create' : 'standard'} size={15} /><span className={css.triggerLabel}>{label}</span>
+        <span className={css.triggerBadge} aria-hidden="true">
+          <Glyph kind={state.current === 'cordis' ? 'create' : 'standard'} size={home ? 12 : 14} />
+        </span>
+        <span className={css.triggerLabel}>{label}</span>
         <span className={css.chevron} data-open={open}><Glyph kind="chevron" size={12} /></span>
       </button>}>
-      <div className={css.title}>{t('title')}</div>
-      {blocked && <div className={css.explanation}>{blocked}</div>}
-      {state.options.map(option => {
-        const copy = displayPreset(option)
-        return <div key={option.id} className={css.option} data-selected={state.current === option.id}>
-          <MenuItemButton current={state.current === option.id} disabled={state.busy || !state.writable || option.broken !== undefined || option.blockedByCodingTools}
-            onSelect={() => { void choose(option.id) }}>
-            <span className={css.optionContent} title={option.broken ?? (option.blockedByCodingTools ? t('codingTools') : copy.description)}>
-              <Glyph kind={option.id === 'cordis' ? 'create' : 'standard'} size={15} />
-              <span className={css.copy}><span className={css.name}>{copy.name}</span>
-                {option.broken !== undefined ? <span className={css.hint}>{t('broken')}</span>
-                  : option.blockedByCodingTools ? <span className={css.hint}>{t('codingTools')}</span> : null}</span>
-              {state.current === option.id && <Glyph kind="check" size={13} />}
-            </span>
-          </MenuItemButton>
+      <div className={css.menuBody} data-dsh-claude-mode-menu="">
+        <div className={css.title}>
+          <span>{t('title')}</span>
+          {state.options.length > 0 && <span className={css.titleCount}>{state.options.length}</span>}
         </div>
-      })}
-      {state.options.length === 0 && <div className={css.explanation}>{t(state.status === 'loading' ? 'loading' : 'empty')}</div>}
-      {state.error && <div className={css.explanation} role="alert">{state.error}</div>}
-      {state.status === 'error' && <div className={css.custom}><MenuItemButton onSelect={() => { void loadModes() }}>{t('retry')}</MenuItemButton></div>}
-      <div className={css.separator} role="separator" />
-      <div className={css.custom}><MenuItemButton onSelect={custom}>
-        <span className={css.optionContent}><Glyph kind="plus" size={15} /><span>{t('custom')}</span></span>
-      </MenuItemButton></div>
+        {blocked && <div className={css.explanation}>{blocked}</div>}
+        {state.options.map(option => {
+          const copy = displayPreset(option)
+          const selected = state.current === option.id
+          const disabled = state.busy || !state.writable || option.broken !== undefined || option.blockedByCodingTools
+          const statusHint = option.broken !== undefined ? t('broken') : option.blockedByCodingTools ? t('codingTools') : null
+          return <div key={option.id} className={css.option} data-selected={selected} data-disabled={disabled || undefined}>
+            <MenuItemButton current={selected} disabled={disabled}
+              onSelect={() => { void choose(option.id) }}>
+              <span className={css.optionContent} title={option.broken ?? (option.blockedByCodingTools ? t('codingTools') : copy.description)}>
+                <span className={css.optionBadge} data-selected={selected} aria-hidden="true">
+                  <Glyph kind={option.id === 'cordis' ? 'create' : 'standard'} size={14} />
+                </span>
+                <span className={css.copy}>
+                  <span className={css.nameRow}>
+                    <span className={css.name}>{copy.name}</span>
+                    {statusHint !== null && <span className={css.hintPill}>{statusHint}</span>}
+                  </span>
+                  {statusHint === null && copy.description && <span className={css.desc} aria-hidden="true">{copy.description}</span>}
+                </span>
+                {selected && <span className={css.checkBadge} aria-hidden="true"><Glyph kind="check" size={13} /></span>}
+              </span>
+            </MenuItemButton>
+          </div>
+        })}
+        {state.options.length === 0 && <div className={css.explanation}>{t(state.status === 'loading' ? 'loading' : 'empty')}</div>}
+        {state.error && <div className={css.explanation} role="alert">{state.error}</div>}
+        {state.status === 'error' && <div className={css.custom}><MenuItemButton onSelect={() => { void loadModes() }}>{t('retry')}</MenuItemButton></div>}
+        <div className={css.separator} role="separator" />
+        <div className={css.custom}><MenuItemButton onSelect={custom}>
+          <span className={css.optionContent}>
+            <span className={css.customBadge} aria-hidden="true"><Glyph kind="plus" size={13} /></span>
+            <span className={css.customLabel}>{t('custom')}</span>
+          </span>
+        </MenuItemButton></div>
+      </div>
     </Menu>
     {state.busy || error !== null || state.error !== null ? <span className={css.notice} role={error !== null || state.error !== null ? 'alert' : 'status'}>
       {error !== null ? t(error) : state.error ?? t('saving')}

@@ -70,7 +70,7 @@ export function DetailsContext({ sessionId, pressure, breakdown, headers, timeli
   const measured = data.rows.filter(row => row.key !== 'free' && row.tokens !== undefined && row.tokens > 0)
   const total = measured.reduce((sum, row) => sum + row.tokens!, 0)
   const segments = total > 0 ? measured.map(row => ({ key: row.key, color: row.color, width: occupancy * row.tokens! / total }))
-    : [{ key: 'used', color: '#257de0', width: occupancy }]
+    : [{ key: 'used', color: 'var(--claude-accent, #a2674d)', width: occupancy }]
   const exact = (value: number): string => t('exact', { value: value.toLocaleString() })
   return <section className={css.card} data-claude-details-context="" aria-labelledby={`${id}-heading`}>
     <header className={css.header}>

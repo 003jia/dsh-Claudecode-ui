@@ -1,8 +1,19 @@
+@keyframes claude-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .welcome {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
   min-width: 0;
   padding: 0;
@@ -15,6 +26,7 @@
   justify-content: center;
   color: var(--dsw-alias-label-primary);
   line-height: 0;
+  animation: claude-fade-up 240ms var(--claude-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
 }
 
 .welcomeTitle {
@@ -27,6 +39,7 @@
   text-align: center;
   overflow-wrap: anywhere;
   letter-spacing: -0.7px;
+  animation: claude-fade-up 260ms var(--claude-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) 45ms both;
 }
 
 .welcomeHint {
@@ -38,6 +51,7 @@
   line-height: 21px;
   letter-spacing: 0.6px;
   text-align: center;
+  animation: claude-fade-up 260ms var(--claude-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) 90ms both;
 }
 
 .suggestionMount {
@@ -46,12 +60,13 @@
   padding: 12px var(--dsh-composer-side-clearance, 16px) 0;
   color: var(--claude-ink, var(--dsw-alias-label-primary));
   font-family: var(--dsw-font-family, inherit);
+  animation: claude-fade-up 280ms var(--claude-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) 120ms both;
 }
 
 .suggestions {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
   width: 100%;
 }
 
@@ -59,16 +74,21 @@
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
   align-content: start;
-  gap: 6px 8px;
-  min-height: 60px;
-  padding: 12px 8px;
-  border: 0;
-  border-bottom: 0.5px solid var(--claude-border, var(--dsw-alias-border-l3));
-  border-radius: 0;
-  background: transparent;
+  gap: 4px 8px;
+  min-height: 54px;
+  padding: 10px 12px;
+  border: 0.5px solid var(--claude-border, var(--dsw-alias-border-l3));
+  border-radius: 10px;
+  background: var(--claude-surface, transparent);
+  box-shadow: inset 0 1px 0 var(--claude-card-highlight, transparent);
   color: inherit;
   text-align: left;
   cursor: pointer;
+  transition: transform 160ms var(--claude-ease-out, ease), border-color 160ms var(--claude-ease-out, ease), background-color 160ms var(--claude-ease-out, ease), box-shadow 160ms var(--claude-ease-out, ease);
+}
+
+.suggestion:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .suggestion:disabled {
@@ -87,8 +107,8 @@
 
 .suggestionGlyph {
   grid-row: 1 / span 2;
-  color: var(--claude-muted, var(--dsw-alias-label-secondary));
-  font-size: 20px;
+  color: var(--claude-accent, var(--dsw-alias-label-secondary));
+  font-size: 18px;
   line-height: 20px;
 }
 
@@ -114,25 +134,41 @@
 
 @media (hover: hover) {
   .suggestion:not(:disabled):hover {
-    background: var(--claude-surface-muted, var(--dsw-alias-interactive-bg-hover));
+    transform: translateY(-1.5px);
+    border-color: color-mix(in srgb, var(--claude-accent, currentColor) 40%, var(--claude-border, transparent));
+    background: var(--claude-surface-raised, var(--dsw-alias-interactive-bg-hover));
+    box-shadow: inset 0 1px 0 var(--claude-card-highlight, transparent), 0 4px 12px -4px var(--claude-shadow-color, rgba(0, 0, 0, 0.08));
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 600px) {
   .welcome {
-    gap: 12px;
+    gap: 10px;
   }
 
   .suggestions {
-    gap: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
   }
 
   .suggestion {
-    min-height: 58px;
-    padding: 10px 8px;
+    min-height: 50px;
+    padding: 9px 10px;
   }
 
   .suggestionHint {
     display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcomeMark,
+  .welcomeTitle,
+  .welcomeHint,
+  .suggestionMount {
+    animation: none;
+  }
+  .suggestion {
+    transition: none;
   }
 }

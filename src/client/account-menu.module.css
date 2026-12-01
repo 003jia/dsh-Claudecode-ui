@@ -33,17 +33,24 @@
 :global(html[data-dsh-claude-ui]) .trigger[data-collapsed='true'] .identity, :global(html[data-dsh-claude-ui]) .trigger[data-collapsed='true'] .triggerContent > svg { display: none; }
 :global(html[data-dsh-claude-ui]) .trigger[data-collapsed='true'] .triggerContent { justify-content: center; }
 :global(html[data-dsh-claude-ui]) .trigger[data-collapsed='true']:has(> [data-avatar-status='ready']) .triggerContent { display: none; }
+@keyframes claude-account-pop {
+  from { opacity: 0; transform: translateY(4px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
 :global(html[data-dsh-claude-ui]) .menu[role='menu'] {
-  --dsw-menu-surface-fill: var(--claude-surface, var(--dsw-alias-bg-layer-2));
+  --dsw-menu-surface-fill: var(--claude-glass-bg, var(--claude-surface, var(--dsw-alias-bg-layer-2)));
   box-sizing: border-box;
   width: 268px;
   min-width: min(268px, calc(100vw - 24px));
   max-width: calc(100vw - 24px);
   padding: 8px;
-  border: 1px solid var(--claude-menu-border, var(--dsw-alias-border-l2));
-  border-radius: 10px;
-  background: var(--claude-surface, var(--dsw-alias-bg-layer-2));
-  box-shadow: 0 6px 22px var(--claude-menu-shadow, #382d2026);
+  border: 0.5px solid var(--claude-menu-border, var(--dsw-alias-border-l2));
+  border-radius: 12px;
+  background: var(--claude-glass-bg, var(--claude-surface, var(--dsw-alias-bg-layer-2)));
+  backdrop-filter: blur(14px) saturate(1.12);
+  -webkit-backdrop-filter: blur(14px) saturate(1.12);
+  box-shadow: inset 0 1px 0 var(--claude-card-highlight, transparent), 0 10px 28px var(--claude-menu-shadow, #382d2026);
+  animation: claude-account-pop 160ms var(--claude-ease-out, ease) both;
 }
 :global(html[data-dsh-claude-ui]) .menu[role='menu'] > [role='presentation'] { gap: 3px; }
 :global(html[data-dsh-claude-ui]) .menu[role='menu'] button[role='menuitem'] { width: 100%; min-height: 31px; padding: 6px 8px; gap: 8px; border: 0; border-radius: 5px; font: inherit; font-size: 12px; line-height: 16px; color: var(--claude-ink, var(--dsw-alias-label-primary)); }

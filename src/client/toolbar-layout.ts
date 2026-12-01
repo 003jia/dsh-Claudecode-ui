@@ -60,13 +60,12 @@ export function installToolbarAlignment(doc: Document): () => void {
       const hasExtraControl = participants.some(child => !child.matches(
         '[data-composer-stat], [data-dsh-claude-context-meter]'))
       const hasContext = participants.some(child => child.hasAttribute('data-dsh-claude-context-meter'))
-      // Each stat needs a 28px hit target, with 12px before the first,
-      // 4px between the pair, and 8px before the trailing controls.
-      const statsWidth = statCount > 0 ? 16 + 32 * statCount : 0
+      // Compact stats: 26px hit targets with 6px leading gap, 2px between the pair, and 6px trailing breathing room.
+      const statsWidth = statCount > 0 ? 10 + 28 * statCount : 0
       const merged = card.hasAttribute('data-claude-composer-v2') && hasContext && !hasExtraControl
         && rowBox.height <= 48 && trailingBox.left - toolBox.right >= statsWidth - 0.5
         // The 28px context circle is inset 8px from the right edge.
-        && modelBox !== undefined && modelBox.width > 0 && cardBox.right - modelBox.right >= 40
+        && modelBox !== undefined && modelBox.width > 0 && cardBox.right - modelBox.right >= 38
         && Math.abs(toolBox.top + toolBox.height / 2 - trailingBox.top - trailingBox.height / 2) <= 1
       if (merged) {
         // The dock is a sibling of the card. Match its actual left edge so the

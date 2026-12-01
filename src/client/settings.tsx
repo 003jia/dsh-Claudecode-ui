@@ -74,12 +74,17 @@ function Choice({ label, value, options, disabled, onChange }: {
 }) {
   const [open, setOpen] = useState(false)
   return <Menu open={open} portal align="end" selectedId={value}
+    listClassName={css.choiceMenu}
     onClose={() => { setOpen(false) }}
     items={options.map(option => ({ id: option.value, label: option.label }))}
     onSelect={id => { setOpen(false); onChange(id) }}
     anchor={<Button variant="outline" className={css.choice} disabled={disabled}
       aria-label={label} aria-haspopup="menu" aria-expanded={open} onClick={() => { setOpen(!open) }}>
-      {options.find(option => option.value === value)?.label ?? value}<span aria-hidden="true">⌄</span>
+      <span>{options.find(option => option.value === value)?.label ?? value}</span>
+      <svg className={css.choiceChevron} data-open={open} width="12" height="12" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
     </Button>} />
 }
 
@@ -152,31 +157,47 @@ function Appearance({ t, usePreferences, useAppearance, savePreference, saveAppe
     <div className={css.group}>
       <div className={css.groupTitle}><h3>{t('theme')}</h3><p>{t('themeHint')}</p></div>
       <div className={css.themeChoices} role="group" aria-label={t('theme')}>
-        {(['light', 'dark'] as const).map(value => <Button key={value} variant="outline"
+        {(['light', 'dark', 'system'] as const).map(value => <Button key={value} variant="outline"
           className={css.themeChoice} disabled={!canTheme || pending.has('preference')}
           aria-label={t(value)}
           aria-pressed={(drafts.preference ?? theme?.preference) === value}
           data-theme-choice={value} onClick={() => { select('preference', value, 'theme') }}>
-          <span className={css.themePreview} aria-hidden="true">
-            <span className={css.previewTitlebar}><span /><span /><span /></span>
-            <code className={css.previewCode}>
-              <span className={css.previewLine}><span className={css.codeKeyword}>function</span>{' greet() {'}</span>
-              <span className={css.deletedLine}>{'−   return "Hello";'}</span>
-              <span className={css.addedLine}>{'+   return "Hello, world!";'}</span>
-              <span className={css.previewLine}>{'}'}</span>
-            </code>
-          </span>
+          {value === 'system' ? (
+            <span className={`${css.themePreview} ${css.systemPreview}`} aria-hidden="true">
+              <span className={css.systemHalf} data-tone="light">
+                <span className={css.previewTitlebar}><span /><span /><span /></span>
+                <code className={css.previewCode}>
+                  <span className={css.previewLine}><span className={css.codeKeyword}>fn</span>{' ui()'}</span>
+                  <span className={css.addedLine}>{'+ light'}</span>
+                  <span className={css.previewLine}>{'}'}</span>
+                </code>
+              </span>
+              <span className={css.systemHalf} data-tone="dark">
+                <span className={css.previewTitlebar}><span /><span /><span /></span>
+                <code className={css.previewCode}>
+                  <span className={css.previewLine}><span className={css.codeKeyword}>fn</span>{' ui()'}</span>
+                  <span className={css.addedLine}>{'+ dark'}</span>
+                  <span className={css.previewLine}>{'}'}</span>
+                </code>
+              </span>
+            </span>
+          ) : (
+            <span className={css.themePreview} aria-hidden="true">
+              <span className={css.previewTitlebar}><span /><span /><span /></span>
+              <code className={css.previewCode}>
+                <span className={css.previewLine}><span className={css.codeKeyword}>function</span>{' greet() {'}</span>
+                <span className={css.deletedLine}>{'−   return "Hello";'}</span>
+                <span className={css.addedLine}>{'+   return "Hello, world!";'}</span>
+                <span className={css.previewLine}>{'}'}</span>
+              </code>
+            </span>
+          )}
           <span className={css.themeCaption}><span>{t(value)}</span><span className={css.themeRadio} aria-hidden="true" /></span>
         </Button>)}
       </div>
-      <div className={css.systemRow}><Button variant="ghost" size="sm" aria-label={t('system')}
-        aria-pressed={(drafts.preference ?? theme?.preference) === 'system'}
-        disabled={!canTheme || pending.has('preference')} onClick={() => { select('preference', 'system', 'theme') }}>
-        {t('system')}
-      </Button></div>
     </div>
     <div className={css.group}>
-      <h3>{t('typography')}</h3>
+      <div className={css.groupTitle}><h3>{t('typography')}</h3></div>
       <div className={css.row}><div className={css.label}><span>{t('textFont')}</span><p>{t('fontHint')}</p></div>
         {input('textFontFamily', t('textFont'), theme?.textFontFamily ?? '', 'theme')}</div>
       <div className={css.row}><div className={css.label}><span>{t('codeFont')}</span></div>
@@ -187,13 +208,13 @@ function Appearance({ t, usePreferences, useAppearance, savePreference, saveAppe
         <div className={css.numberControl}>{input('codeFontSize', t('codeSize'), String(theme?.codeFontSize ?? 11), 'theme', true)}<span>px</span></div></div>
     </div>
     <div className={css.group}>
-      <h3>{t('layout')}</h3>
+      <div className={css.groupTitle}><h3>{t('layout')}</h3></div>
       <div className={css.row}><div className={css.label}><span>{t('width')}</span><p>{t('widthHint')}</p></div>
         <div className={css.widthControl}>
         <Choice label={t('width')} value={drafts.conversationWidth ?? own?.conversationWidth ?? 'medium'}
           options={(['narrow', 'medium', 'wide'] as const).map(value => ({ value, label: t(value) }))}
           disabled={!canOwn || pending.has('conversationWidth')} onChange={value => { select('conversationWidth', value, 'own') }} />
-        <Button variant="ghost" disabled={!canOwn || pending.has('conversationWidth')} onClick={() => {
+        <Button variant="ghost" className={css.applyPreset} disabled={!canOwn || pending.has('conversationWidth')} onClick={() => {
           const value = drafts.conversationWidth ?? own?.conversationWidth ?? 'medium'
           edit('conversationWidth', value); void persist('conversationWidth', value, 'own')
         }}>{t('applyWidth')}</Button></div></div>
@@ -205,11 +226,20 @@ function Appearance({ t, usePreferences, useAppearance, savePreference, saveAppe
         {input('displayName', t('displayName'), own?.displayName ?? '', 'own')}</div>
       {preferences.status !== 'ready' && <p className={css.notice} role="status">{t(preferences.status === 'loading' ? 'loading' : 'unavailable')}</p>}
     </div>
-    <div className={css.nativeLink}><p>{t('modelHint')}</p><Button variant="outline" onClick={() => {
-      void openModels().catch(() => { setErrors(previous => ({ ...previous, navigation: t('navigationFailed') })) })
-    }}>{t('openModels')}</Button></div>
+    <div className={css.nativeLink}>
+      <div className={css.nativeLinkCopy}>
+        <span className={css.nativeLinkTitle}>{t('models')}</span>
+        <p>{t('modelHint')}</p>
+      </div>
+      <Button variant="outline" className={css.nativeLinkBtn} onClick={() => {
+        void openModels().catch(() => { setErrors(previous => ({ ...previous, navigation: t('navigationFailed') })) })
+      }}>{t('openModels')}</Button>
+    </div>
     {Object.entries(errors).filter(([, error]) => error !== undefined).map(([field, error]) => <p key={field} role="alert" className={css.error}>{error}</p>)}
-    <p className={css.saveStatus} role="status" aria-live="polite">{pending.size > 0 ? t('saving') : saved ? t('saved') : t('automatic')}</p>
+    <p className={css.saveStatus} data-state={pending.size > 0 ? 'saving' : saved ? 'saved' : 'idle'} role="status" aria-live="polite">
+      <span className={css.statusDot} aria-hidden="true" />
+      <span>{pending.size > 0 ? t('saving') : saved ? t('saved') : t('automatic')}</span>
+    </p>
   </section>
 }
 

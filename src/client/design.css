@@ -22,6 +22,10 @@ html[data-dsh-claude-ui] body {
   --claude-menu-border: #d9d4c9;
   --claude-menu-selected: #efeADF;
   --claude-menu-shadow: #382d2026;
+  --claude-card-highlight: rgba(255, 255, 255, 0.72);
+  --claude-glass-bg: color-mix(in srgb, var(--claude-surface-raised) 88%, transparent);
+  --claude-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --claude-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --claude-font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --claude-font-heading: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
   --claude-font-brand: 'Lora', Georgia, 'Times New Roman', serif;
@@ -56,9 +60,15 @@ html[data-dsh-claude-ui] body {
   --dsw-alias-brand-primary: var(--claude-accent);
   --dsw-alias-brand-primary-invert: var(--claude-on-accent);
   --dsw-alias-brand-text: var(--claude-accent);
+  --dsw-alias-state-business-primary: var(--claude-accent);
+  --dsw-alias-state-business-tertiary: var(--claude-accent-soft);
+  --dsw-alias-trajectory-accent: var(--claude-accent);
+  --dsw-alias-bg-document-selection: color-mix(in srgb, var(--claude-accent) 26%, transparent);
+  --dsw-alias-label-deep-diving: var(--claude-accent);
+  --dsw-alias-label-deep-diving-shimmer: color-mix(in srgb, var(--claude-accent) 42%, var(--claude-muted));
   --dsw-alias-button-primary-fill: var(--claude-accent);
   --dsw-alias-button-primary-hover: var(--claude-accent-hover);
-  --dsw-alias-button-primary-dimmed: var(--claude-selection);
+  --dsw-alias-button-primary-dimmed: var(--claude-surface-muted);
   --dsw-alias-button-elevated-fill: var(--claude-surface-raised);
   --dsw-alias-button-floating-fill: var(--claude-surface-raised);
   --dsw-alias-button-floating-hover: var(--claude-surface-muted);
@@ -111,18 +121,20 @@ html[data-dsh-claude-ui] body[data-ds-dark-theme] {
   --claude-surface: #292722;
   --claude-surface-muted: #302d27;
   --claude-surface-raised: #302e29;
-  --claude-ink: #eeeae2;
-  --claude-secondary: #ccc4b8;
-  --claude-muted: #afa697;
-  --claude-border: #49443b;
-  --claude-border-strong: #655e51;
+  --claude-ink: #f0ece4;
+  --claude-secondary: #d4cdc1;
+  --claude-muted: #b8afa0;
+  --claude-border: #464139;
+  --claude-border-strong: #665f52;
   --claude-accent: #d7a181;
   --claude-accent-hover: #e4b293;
   --claude-on-accent: #29221c;
   --claude-selection: #3d382f;
   --claude-hover: rgba(230, 216, 195, 0.07);
   --claude-accent-soft: #48372d;
-  --claude-shadow-color: rgba(0, 0, 0, 0.2);
+  --claude-shadow-color: rgba(0, 0, 0, 0.24);
+  --claude-card-highlight: rgba(255, 255, 255, 0.045);
+  --claude-glass-bg: color-mix(in srgb, var(--claude-surface) 90%, transparent);
 }
 
 html[data-dsh-claude-ui] {
@@ -160,6 +172,11 @@ html[data-dsh-claude-ui] [data-slot='sidebar'] nav button {
   border-radius: 7px;
   font-size: 13px;
   line-height: 20px;
+  transition: background-color 140ms var(--claude-ease-out), color 140ms var(--claude-ease-out), transform 110ms var(--claude-ease-out);
+}
+
+html[data-dsh-claude-ui] [data-slot='sidebar'] nav button:active {
+  transform: scale(0.985);
 }
 
 html[data-dsh-claude-ui] [data-slot='sidebar'] [data-row-key^='session:'] {
@@ -265,9 +282,19 @@ html[data-dsh-claude-ui] [data-composer-card] {
   border-radius: 18px;
   background: var(--claude-surface-raised);
   --dsw-elevation-stroke-color: var(--claude-border);
-  box-shadow: 0 0 0 0.5px var(--dsw-elevation-stroke-color), 0 5px 18px var(--claude-shadow-color);
+  box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 0 0 1px var(--dsw-elevation-stroke-color), 0 10px 28px -6px var(--claude-shadow-color);
   padding-top: 14px;
   gap: 12px;
+  transition: box-shadow 180ms var(--claude-ease-out);
+}
+
+html[data-dsh-claude-ui] [data-composer-card]:has([data-composer-input]:focus) {
+  box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 0 0 1px var(--claude-border-strong), 0 12px 32px -6px var(--claude-shadow-color);
+}
+
+/* Harmonize the empty/disabled home submit button with the warm neutral palette. */
+html[data-dsh-claude-ui] [data-composer-card] button:disabled:not([data-sending]) {
+  color: var(--claude-muted);
 }
 
 html[data-dsh-claude-ui] [data-composer-input] {
@@ -282,7 +309,16 @@ html[data-dsh-claude-ui] [data-composer-placeholder] {
 
 /* The normal dock remains in flow for narrow cards, attachments and activity. */
 html[data-dsh-claude-ui] [data-composer-seat] {
+  position: relative;
   --claude-composer-foot-pad: 6px;
+}
+html[data-dsh-claude-ui] [data-content-phase='active'] [data-composer-seat]::before {
+  content: '';
+  position: absolute;
+  inset: -24px 0 auto 0;
+  height: 24px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--claude-canvas));
 }
 html[data-dsh-claude-ui] [data-composer-seat] > div:has(> [data-claude-composer-v2]) {
   position: relative;
@@ -347,14 +383,14 @@ html[data-dsh-claude-ui] [data-claude-composer-v2][data-claude-toolbar-aligned] 
   transform: translateY(-50%);
 }
 html[data-dsh-claude-ui] [data-claude-composer-v2][data-claude-toolbar-aligned] ~ [data-composer-dock] [data-composer-stat='activity'] {
-  left: calc(var(--claude-tools-end) + 12px);
+  left: calc(var(--claude-tools-end) + 6px);
 }
 html[data-dsh-claude-ui] [data-claude-composer-v2][data-claude-toolbar-aligned] ~ [data-composer-dock] [data-composer-stat='usage'] {
-  left: calc(var(--claude-tools-end) + 12px);
+  left: calc(var(--claude-tools-end) + 6px);
 }
 html[data-dsh-claude-ui] [data-claude-composer-v2][data-claude-toolbar-aligned] ~ [data-composer-dock]:has([data-composer-stat='activity']) [data-composer-stat='usage'] {
-  /* 28px hit target, then 4px between the two readings. */
-  left: calc(var(--claude-tools-end) + 44px);
+  /* 26px hit target, then 2px between the pair so extra tools fit comfortably. */
+  left: calc(var(--claude-tools-end) + 34px);
 }
 html[data-dsh-claude-ui] [data-claude-composer-v2][data-claude-toolbar-aligned] ~ [data-composer-dock] [data-dsh-claude-context-meter] {
   position: absolute;
@@ -364,7 +400,7 @@ html[data-dsh-claude-ui] [data-claude-composer-v2][data-claude-toolbar-aligned] 
   transform: translateY(-50%);
 }
 html[data-dsh-claude-ui] [data-claude-composer-v2]:has(+ [data-composer-dock] [data-dsh-claude-context-meter]) [data-slot='conversation.input.model'] button {
-  margin-right: 24px;
+  margin-right: 22px;
 }
 /* The clipped native label still powers the complete reading on hover. */
 html[data-dsh-claude-ui] [data-claude-composer-v2][data-claude-toolbar-aligned] ~ [data-composer-dock] [data-composer-stat] > :is(span, button) > span:last-child,
@@ -378,10 +414,15 @@ html[data-dsh-claude-ui] [data-claude-composer-v2][data-claude-toolbar-aligned] 
 }
 html[data-dsh-claude-ui] [data-claude-composer-v2][data-claude-toolbar-aligned] ~ [data-composer-dock] [data-composer-stat] > :is(span, button) {
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   padding: 0;
   gap: 0;
+  border-radius: 7px;
+  transition: background-color 140ms var(--claude-ease-out), color 140ms var(--claude-ease-out), transform 110ms var(--claude-ease-out);
+}
+html[data-dsh-claude-ui] [data-claude-composer-v2][data-claude-toolbar-aligned] ~ [data-composer-dock] [data-composer-stat] > button:active {
+  transform: scale(0.94);
 }
 
 /* The native meter remains the fallback where the session slot is absent. */
@@ -471,59 +512,156 @@ html[data-dsh-claude-ui] [data-dsh-claude-hero-welcome] {
 
 /* The settings dialog keeps all four native grid seats, its modal focus
    manager, scrollports, page actions, close control, and dynamic sections. */
+@keyframes claude-settings-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes claude-settings-section-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 html[data-dsh-claude-ui] [data-shortcut-modal='settings'] {
-  width: min(1320px, calc(100vw - 64px));
-  height: min(824px, calc(100dvh - 64px));
+  width: min(1240px, calc(100vw - 64px));
+  height: min(800px, calc(100dvh - 64px));
   max-width: calc(100vw - 64px);
-  grid-template-columns: 240px minmax(0, 1fr);
-  grid-template-rows: 76px minmax(0, 1fr);
-  border-radius: 20px;
+  grid-template-columns: 224px minmax(0, 1fr);
+  grid-template-rows: 60px minmax(0, 1fr);
+  border-radius: 18px;
   background: var(--claude-canvas);
+  box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 0 0 0.5px var(--claude-border-strong), 0 24px 64px -12px var(--claude-menu-shadow);
+  animation: claude-settings-in 200ms var(--claude-ease-out) both;
 }
 
 html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > div[tabindex='-1'] {
-  padding: 28px 28px 12px;
+  display: flex;
+  align-items: center;
+  padding: 18px 20px 10px 22px;
   background: var(--claude-sidebar);
-  font-size: 17px;
-  line-height: 26px;
-  font-weight: 500;
+  border-right: 0.5px solid var(--claude-border);
+  font-size: 15.5px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--claude-ink);
 }
 
 html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav {
-  padding: 4px 16px 20px;
+  padding: 6px 12px 18px;
   background: var(--claude-sidebar);
+  border-right: 0.5px solid var(--claude-border);
+}
+
+html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav > div {
+  gap: 2px;
 }
 
 html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav > div > button {
-  min-height: 40px;
+  position: relative;
+  min-height: 34px;
+  height: auto;
   flex: none;
-  padding: 9px 14px;
-  border-radius: 9px;
+  padding: 6px 11px;
+  gap: 9px;
+  border-radius: 8px;
   color: var(--claude-secondary);
   font-family: var(--dsw-font-family);
   font-size: 13px;
-  line-height: 22px;
+  line-height: 20px;
+  font-weight: 450;
+  transition: background-color 140ms var(--claude-ease-out), color 140ms var(--claude-ease-out), box-shadow 150ms var(--claude-ease-out), transform 110ms var(--claude-ease-out);
+}
+
+html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav > div > button > svg {
+  color: var(--claude-muted);
+  transition: color 140ms var(--claude-ease-out), transform 150ms var(--claude-ease-out);
+}
+
+@media (hover: hover) {
+  html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav > div > button:hover {
+    background: var(--claude-hover);
+    color: var(--claude-ink);
+  }
+
+  html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav > div > button:hover > svg {
+    color: var(--claude-ink);
+  }
+}
+
+html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav > div > button:active {
+  transform: scale(0.985);
 }
 
 html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav > div > button[aria-current='true'] {
-  background: var(--claude-selection);
+  background: var(--claude-surface-raised);
+  box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 1px 4px -1px var(--claude-shadow-color), 0 0 0 0.5px var(--claude-border);
   color: var(--claude-ink);
-  font-weight: 500;
+  font-weight: 550;
+}
+
+html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav > div > button[aria-current='true']::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 2.5px;
+  height: 15px;
+  border-radius: 999px;
+  background: var(--claude-accent);
+  transform: translateY(-50%);
+}
+
+html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav > div > button[aria-current='true'] > svg {
+  color: var(--claude-accent);
 }
 
 html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > div:has(> div > [data-slot='settings.action']) {
-  height: 76px;
-  padding: 24px 28px 12px;
+  height: 60px;
+  align-items: center;
+  padding: 14px 20px 10px 28px;
+}
+
+html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > div:has(> div > [data-slot='settings.action']) > button {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--claude-muted);
+  transition: background-color 140ms var(--claude-ease-out), color 140ms var(--claude-ease-out), transform 120ms var(--claude-ease-out);
+}
+
+@media (hover: hover) {
+  html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > div:has(> div > [data-slot='settings.action']) > button:hover {
+    background: var(--claude-hover);
+    color: var(--claude-ink);
+  }
+}
+
+html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > div:has(> div > [data-slot='settings.action']) > button:active {
+  transform: scale(0.92);
 }
 
 html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > div:has(> [data-slot='settings.section']) {
-  padding: 4px 40px 32px;
+  padding: 4px 36px 32px;
 }
 
 html[data-dsh-claude-ui] [data-shortcut-modal='settings'] [data-slot='settings.section'] > :first-child {
   width: 100%;
-  max-width: 900px;
+  max-width: 820px;
   margin-inline: auto;
+  animation: claude-settings-section-in 170ms var(--claude-ease-out) both;
 }
 
 @media (max-width: 1000px) {
@@ -531,11 +669,11 @@ html[data-dsh-claude-ui] [data-shortcut-modal='settings'] [data-slot='settings.s
     width: calc(100vw - 32px);
     max-width: calc(100vw - 32px);
     height: calc(100dvh - 32px);
-    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-columns: 196px minmax(0, 1fr);
   }
 
   html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > div:has(> [data-slot='settings.section']) {
-    padding-inline: 24px;
+    padding-inline: 22px;
   }
 }
 
@@ -563,13 +701,16 @@ html[data-dsh-claude-ui] [data-shortcut-modal='settings'] [data-slot='settings.s
   }
 
   html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > div[tabindex='-1'] {
-    padding: 20px 20px 12px;
+    padding: 16px 20px 10px;
     background: var(--claude-canvas);
+    border-right: 0;
   }
 
   html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav {
-    padding: 0 16px 12px;
+    padding: 0 16px 10px;
     background: var(--claude-canvas);
+    border-right: 0;
+    border-bottom: 0.5px solid var(--claude-border);
   }
 
   html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav > div {
@@ -577,27 +718,34 @@ html[data-dsh-claude-ui] [data-shortcut-modal='settings'] [data-slot='settings.s
     gap: 4px;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 0;
+    padding: 2px 0;
   }
 
   html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav > div > button {
     min-width: max-content;
   }
 
+  html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav > div > button[aria-current='true']::before {
+    display: none;
+  }
+
   html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > div:has(> div > [data-slot='settings.action']) {
     height: auto;
-    padding: 18px 16px 10px;
+    padding: 14px 16px 10px;
   }
 
   html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > div:has(> [data-slot='settings.section']) {
-    padding: 4px 20px 24px;
+    padding: 12px 18px 24px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-dsh-claude-ui] [data-dsh-claude-welcome] {
-    animation: none;
-    transition: none;
+  html[data-dsh-claude-ui] [data-dsh-claude-welcome],
+  html[data-dsh-claude-ui] [data-conversation-content] [data-tool][data-state='running']:has([data-terminal]),
+  html[data-dsh-claude-ui] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -623,23 +771,36 @@ html[data-dsh-claude-ui]:has([data-sidebar-right-open] [data-claude-session-deta
   display: none;
 }
 
+@keyframes claude-running-glow {
+  0%, 100% {
+    border-color: color-mix(in srgb, var(--claude-accent) 34%, var(--claude-border));
+    box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 0 0 0 color-mix(in srgb, var(--claude-accent) 0%, transparent);
+  }
+  50% {
+    border-color: color-mix(in srgb, var(--claude-accent) 62%, var(--claude-border));
+    box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 0 0 3px color-mix(in srgb, var(--claude-accent) 9%, transparent);
+  }
+}
+
 html[data-dsh-claude-ui] [data-conversation-content] [data-tool][data-state='running']:has([data-terminal]) {
-  padding: 8px 14px 14px;
-  border: 1px solid var(--claude-border);
-  border-radius: 10px;
+  padding: 8px 14px 12px;
+  border: 1px solid color-mix(in srgb, var(--claude-accent) 40%, var(--claude-border));
+  border-radius: 11px;
   background: var(--claude-surface);
+  animation: claude-running-glow 2.4s ease-in-out infinite;
 }
 
 html[data-dsh-claude-ui] [data-conversation-content] [data-step-process] button[data-process-activity] {
-  gap: 8px;
-  padding-inline: 4px 8px;
+  gap: 7px;
+  padding-inline: 6px 9px;
   border-radius: var(--dsw-radius-sm);
   color: var(--claude-secondary);
+  transition: background-color 140ms var(--claude-ease-out), color 140ms var(--claude-ease-out);
 }
 
-/* Preserve the live row height shared with the native running indicator. */
+/* Compact row height so more parallel tool executions fit cleanly on screen. */
 html[data-dsh-claude-ui] [data-conversation-content] [data-step-process] button[data-process-activity]:not(:has(> [data-shimmer])) {
-  min-block-size: 32px;
+  min-block-size: 28px;
 }
 
 @media (hover: hover) {
@@ -854,9 +1015,8 @@ html[data-dsh-claude-ui] [data-conversation-content] [data-slot='conversation.ch
 }
 
 /* Uniform interface type scale: every interface label matches the native
-   sidebar's 13px. Markdown headings, code, the home hero and the terminal
-   keep their own metrics so reading hierarchy and terminal cell geometry
-   stay intact. */
+   sidebar's 13px. Markdown headings, code, the home hero, the terminal,
+   mode menus, and the settings dialog keep their own typographic hierarchy. */
 html[data-dsh-claude-ui] body,
 html[data-dsh-claude-ui] body :not(
   svg,
@@ -884,7 +1044,15 @@ html[data-dsh-claude-ui] body :not(
   h6,
   h6 *,
   [data-dsh-claude-headline],
-  [data-dsh-claude-headline] *
+  [data-dsh-claude-headline] *,
+  [data-shortcut-modal='settings'],
+  [data-shortcut-modal='settings'] *,
+  [data-dsh-claude-mode-menu],
+  [data-dsh-claude-mode-menu] *,
+  [data-dsh-claude-modes],
+  [data-dsh-claude-modes] *,
+  [data-dsh-claude-home-modes],
+  [data-dsh-claude-home-modes] *
 ) {
   font-size: 13px !important;
 }
