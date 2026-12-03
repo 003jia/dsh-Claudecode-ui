@@ -2,30 +2,40 @@
    controls, state, overlay behavior, and extension outlets. */
 html[data-dsh-claude-ui],
 html[data-dsh-claude-ui] body {
-  --claude-canvas: #fcfcfa;
-  --claude-sidebar: #f4f3f0;
-  --claude-surface: #fffefa;
-  --claude-surface-muted: #f0eee8;
-  --claude-surface-raised: #ffffff;
-  --claude-ink: #292722;
-  --claude-secondary: #5f5b54;
-  --claude-muted: #716b62;
-  --claude-border: #e2e0da;
-  --claude-border-strong: #c9c3b8;
-  --claude-accent: #a2674d;
-  --claude-accent-hover: #88533c;
+  /* Soft warm paper-cream base palette (gentle contrast, zero harsh pure white) */
+  --claude-canvas: #f8f5ef;
+  --claude-sidebar: #f1ede5;
+  --claude-surface: #fdfbf7;
+  --claude-surface-muted: #ebe6dc;
+  --claude-surface-raised: #fffdf9;
+  --claude-ink: #332f29;
+  --claude-secondary: #665f55;
+  --claude-muted: #8b8377;
+  --claude-border: rgba(68, 55, 40, 0.10);
+  --claude-border-strong: rgba(68, 55, 40, 0.19);
+  /* Warm terracotta ambient accent vs. vibrant coral-caramel focal button accent */
+  --claude-accent: #b86646;
+  --claude-accent-hover: #9f5234;
   --claude-on-accent: #ffffff;
-  --claude-selection: #e6e1d7;
-  --claude-hover: rgba(74, 61, 45, 0.06);
-  --claude-accent-soft: #efe1d8;
-  --claude-shadow-color: rgba(49, 38, 24, 0.07);
-  --claude-menu-border: #d9d4c9;
-  --claude-menu-selected: #efeADF;
-  --claude-menu-shadow: #382d2026;
-  --claude-card-highlight: rgba(255, 255, 255, 0.72);
-  --claude-glass-bg: color-mix(in srgb, var(--claude-surface-raised) 88%, transparent);
+  --claude-accent-soft: #f5e6dc;
+  --claude-focus-accent: #d95f39;
+  --claude-focus-hover: #c24d29;
+  --claude-on-focus: #ffffff;
+  --claude-focus-soft: #fbe9e2;
+  --claude-focus-glow: color-mix(in srgb, var(--claude-focus-accent) 26%, transparent);
+  --claude-focus-ring: 0 0 0 2px var(--claude-surface-raised), 0 0 0 4px var(--claude-focus-accent), 0 0 0 7px color-mix(in srgb, var(--claude-focus-accent) 18%, transparent);
+  --claude-selection: #e8e1d5;
+  --claude-hover: rgba(74, 58, 40, 0.055);
+  --claude-shadow-color: rgba(56, 43, 28, 0.065);
+  --claude-menu-border: rgba(68, 55, 40, 0.14);
+  --claude-menu-selected: #f3e9df;
+  --claude-menu-shadow: rgba(46, 35, 22, 0.13);
+  --claude-card-highlight: rgba(255, 253, 249, 0.82);
+  --claude-glass-bg: color-mix(in srgb, var(--claude-surface-raised) 86%, transparent);
+  --claude-ambient-glow: radial-gradient(64% 44% at 50% 0%, rgba(217, 95, 57, 0.045) 0%, rgba(217, 95, 57, 0) 100%);
   --claude-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --claude-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --claude-ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --claude-ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
   --claude-font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --claude-font-heading: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
   --claude-font-brand: 'Lora', Georgia, 'Times New Roman', serif;
@@ -42,7 +52,7 @@ html[data-dsh-claude-ui] body {
   --dsw-alias-bg-module-platform: var(--claude-surface-muted);
   --dsw-alias-bg-multi-select: var(--claude-selection);
   --dsw-alias-bg-skeleton: var(--claude-hover);
-  --dsw-alias-border-l1: color-mix(in srgb, var(--claude-border) 60%, transparent);
+  --dsw-alias-border-l1: color-mix(in srgb, var(--claude-border) 65%, transparent);
   --dsw-alias-border-l2: var(--claude-border);
   --dsw-alias-border-l3: var(--claude-border);
   --dsw-alias-border-l4: var(--claude-border-strong);
@@ -50,35 +60,35 @@ html[data-dsh-claude-ui] body {
   --dsw-alias-label-primary: var(--claude-ink);
   --dsw-alias-label-primary-dimmed: var(--claude-ink);
   --dsw-alias-label-primary-bluish: var(--claude-accent);
-  --dsw-alias-label-primary-foreground: var(--claude-on-accent);
+  --dsw-alias-label-primary-foreground: var(--claude-on-focus);
   --dsw-alias-label-primary-inverted: var(--claude-surface);
   --dsw-alias-label-secondary: var(--claude-secondary);
   --dsw-alias-label-tertiary: var(--claude-muted);
   --dsw-alias-label-caption: var(--claude-muted);
   --dsw-alias-menu-icon: var(--claude-secondary);
-  --dsw-alias-link: var(--claude-accent);
-  --dsw-alias-brand-primary: var(--claude-accent);
-  --dsw-alias-brand-primary-invert: var(--claude-on-accent);
-  --dsw-alias-brand-text: var(--claude-accent);
-  --dsw-alias-state-business-primary: var(--claude-accent);
-  --dsw-alias-state-business-tertiary: var(--claude-accent-soft);
-  --dsw-alias-trajectory-accent: var(--claude-accent);
-  --dsw-alias-bg-document-selection: color-mix(in srgb, var(--claude-accent) 26%, transparent);
-  --dsw-alias-label-deep-diving: var(--claude-accent);
-  --dsw-alias-label-deep-diving-shimmer: color-mix(in srgb, var(--claude-accent) 42%, var(--claude-muted));
-  --dsw-alias-button-primary-fill: var(--claude-accent);
-  --dsw-alias-button-primary-hover: var(--claude-accent-hover);
+  --dsw-alias-link: var(--claude-focus-accent);
+  --dsw-alias-brand-primary: var(--claude-focus-accent);
+  --dsw-alias-brand-primary-invert: var(--claude-on-focus);
+  --dsw-alias-brand-text: var(--claude-focus-accent);
+  --dsw-alias-state-business-primary: var(--claude-focus-accent);
+  --dsw-alias-state-business-tertiary: var(--claude-focus-soft);
+  --dsw-alias-trajectory-accent: var(--claude-focus-accent);
+  --dsw-alias-bg-document-selection: color-mix(in srgb, var(--claude-focus-accent) 22%, transparent);
+  --dsw-alias-label-deep-diving: var(--claude-focus-accent);
+  --dsw-alias-label-deep-diving-shimmer: color-mix(in srgb, var(--claude-focus-accent) 46%, var(--claude-muted));
+  --dsw-alias-button-primary-fill: var(--claude-focus-accent);
+  --dsw-alias-button-primary-hover: var(--claude-focus-hover);
   --dsw-alias-button-primary-dimmed: var(--claude-surface-muted);
   --dsw-alias-button-elevated-fill: var(--claude-surface-raised);
   --dsw-alias-button-floating-fill: var(--claude-surface-raised);
   --dsw-alias-button-floating-hover: var(--claude-surface-muted);
-  --dsw-alias-button-ghost-active-fill: var(--claude-selection);
-  --dsw-alias-button-ghost-active-hover: var(--claude-hover);
-  --dsw-alias-button-ghost-active-border: var(--claude-border-strong);
+  --dsw-alias-button-ghost-active-fill: var(--claude-focus-soft);
+  --dsw-alias-button-ghost-active-hover: color-mix(in srgb, var(--claude-focus-soft) 80%, var(--claude-selection));
+  --dsw-alias-button-ghost-active-border: color-mix(in srgb, var(--claude-focus-accent) 40%, transparent);
   --dsw-alias-interactive-bg-hover: var(--claude-hover);
   --dsw-alias-interactive-bg-hover-solid: var(--claude-surface-muted);
-  --dsw-alias-interactive-bg-hover-accent: var(--claude-accent-soft);
-  --dsw-alias-interactive-bg-active: var(--claude-selection);
+  --dsw-alias-interactive-bg-hover-accent: var(--claude-focus-soft);
+  --dsw-alias-interactive-bg-active: var(--claude-focus-soft);
   --dsw-alias-settings-card-fill: var(--claude-surface-raised);
   --dsw-alias-settings-card-stroke: var(--claude-border);
   --dsw-alias-markdown-code-block: var(--claude-surface-muted);
@@ -90,8 +100,8 @@ html[data-dsh-claude-ui] body {
   --dsw-alias-scrollbar-hover-l1: var(--claude-border-strong);
   --dsw-alias-scrollbar-hover-l2: var(--claude-border-strong);
   --dsw-specific-sidebar-fill: var(--claude-sidebar);
-  --dsw-specific-sidebar-nav-item-active: var(--claude-selection);
-  --dsw-specific-sidebar-nav-item-active-accent: var(--claude-accent-soft);
+  --dsw-specific-sidebar-nav-item-active: var(--claude-focus-soft);
+  --dsw-specific-sidebar-nav-item-active-accent: var(--claude-focus-soft);
   --dsw-specific-input-major: var(--claude-surface-raised);
   --dsw-specific-login-input: var(--claude-surface-muted);
   --dsw-specific-selector: var(--claude-surface-muted);
@@ -101,7 +111,7 @@ html[data-dsh-claude-ui] body {
   --dsw-font-family: var(--dsh-font-family-text, var(--claude-font-ui)), var(--claude-font-ui);
   --dsw-font-family-brand: var(--claude-font-brand);
   --ds-font-family-code: var(--dsh-font-family-code, var(--claude-font-code)), var(--claude-font-code);
-  --dsw-focus-ring-color: var(--claude-accent);
+  --dsw-focus-ring-color: var(--claude-focus-accent);
   --dsw-radius-sm: 8px;
   --dsw-radius-md: 10px;
   --dsw-radius-lg: 14px;
@@ -113,28 +123,35 @@ html[data-dsh-claude-ui] body {
    introducing a second theme preference or changing the host's color-scheme. */
 html[data-dsh-claude-ui]:has(body[data-ds-dark-theme]),
 html[data-dsh-claude-ui] body[data-ds-dark-theme] {
-  --claude-menu-border: var(--claude-border);
-  --claude-menu-selected: var(--claude-selection);
-  --claude-menu-shadow: rgba(0, 0, 0, 0.3);
-  --claude-canvas: #24231f;
-  --claude-sidebar: #1e1d19;
-  --claude-surface: #292722;
-  --claude-surface-muted: #302d27;
-  --claude-surface-raised: #302e29;
-  --claude-ink: #f0ece4;
-  --claude-secondary: #d4cdc1;
-  --claude-muted: #b8afa0;
-  --claude-border: #464139;
-  --claude-border-strong: #665f52;
-  --claude-accent: #d7a181;
-  --claude-accent-hover: #e4b293;
-  --claude-on-accent: #29221c;
-  --claude-selection: #3d382f;
-  --claude-hover: rgba(230, 216, 195, 0.07);
-  --claude-accent-soft: #48372d;
-  --claude-shadow-color: rgba(0, 0, 0, 0.24);
-  --claude-card-highlight: rgba(255, 255, 255, 0.045);
-  --claude-glass-bg: color-mix(in srgb, var(--claude-surface) 90%, transparent);
+  --claude-canvas: #1e1d1a;
+  --claude-sidebar: #181714;
+  --claude-surface: #262420;
+  --claude-surface-muted: #322f29;
+  --claude-surface-raised: #2e2b26;
+  --claude-ink: #eae4da;
+  --claude-secondary: #c2bab0;
+  --claude-muted: #9a9184;
+  --claude-border: rgba(244, 236, 224, 0.09);
+  --claude-border-strong: rgba(244, 236, 224, 0.18);
+  --claude-accent: #d99c7c;
+  --claude-accent-hover: #e7b092;
+  --claude-on-accent: #221a14;
+  --claude-accent-soft: rgba(217, 156, 124, 0.15);
+  --claude-focus-accent: #ee7f58;
+  --claude-focus-hover: #f59572;
+  --claude-on-focus: #1f1712;
+  --claude-focus-soft: rgba(238, 127, 88, 0.17);
+  --claude-focus-glow: color-mix(in srgb, var(--claude-focus-accent) 30%, transparent);
+  --claude-focus-ring: 0 0 0 2px var(--claude-surface), 0 0 0 4px var(--claude-focus-accent), 0 0 0 7px color-mix(in srgb, var(--claude-focus-accent) 22%, transparent);
+  --claude-selection: #38332b;
+  --claude-hover: rgba(240, 226, 206, 0.065);
+  --claude-shadow-color: rgba(0, 0, 0, 0.28);
+  --claude-menu-border: rgba(244, 236, 224, 0.12);
+  --claude-menu-selected: rgba(238, 127, 88, 0.14);
+  --claude-menu-shadow: rgba(0, 0, 0, 0.36);
+  --claude-card-highlight: rgba(255, 248, 238, 0.05);
+  --claude-glass-bg: color-mix(in srgb, var(--claude-surface) 88%, transparent);
+  --claude-ambient-glow: radial-gradient(64% 44% at 50% 0%, rgba(238, 127, 88, 0.065) 0%, rgba(238, 127, 88, 0) 100%);
 }
 
 html[data-dsh-claude-ui] {
@@ -162,29 +179,59 @@ html[data-dsh-claude-ui] [data-slot='sidebar'] {
 
 /* Preserve the neutral light selection without masking the dark theme tokens. */
 html[data-dsh-claude-ui]:not(:has(body[data-ds-dark-theme])) [data-slot='sidebar'] {
-  --claude-selection: #e8e7e3;
-  --dsw-alias-interactive-bg-hover: rgba(28, 25, 20, 0.05);
+  --claude-selection: #ebe4d8;
+  --dsw-alias-interactive-bg-hover: rgba(68, 55, 40, 0.055);
+}
+
+/* Unified luminous focal ring for keyboard-focused buttons and controls. */
+html[data-dsh-claude-ui] :is(button, a, [role='button'], [role='tab'], [role='menuitem'], [role='treeitem'], [tabindex]:not([tabindex='-1'])):focus-visible {
+  outline: 2px solid var(--claude-focus-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--claude-focus-glow);
+}
+
+/* Highlight expanded disclosure/menu trigger buttons across header, sidebar, and composer. */
+html[data-dsh-claude-ui] :is([data-composer-card], [data-composer-dock], [data-slot='sidebar'], header) button[aria-expanded='true']:not([data-sample='bash']):not([data-process-activity]) {
+  background: var(--claude-focus-soft);
+  color: var(--claude-focus-accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--claude-focus-accent) 34%, transparent);
+}
+
+html[data-dsh-claude-ui] [role='tab'] {
+  transition: color 150ms var(--claude-ease-fluid), background-color 150ms var(--claude-ease-fluid);
+}
+
+html[data-dsh-claude-ui] [role='tab'][aria-selected='true'] {
+  color: var(--claude-focus-accent);
+  font-weight: 560;
 }
 
 html[data-dsh-claude-ui] [data-slot='sidebar'] nav button {
+  position: relative;
   min-height: 30px;
   padding: 4px 10px;
-  border-radius: 7px;
+  border-radius: 8px;
   font-size: 13px;
   line-height: 20px;
-  transition: background-color 140ms var(--claude-ease-out), color 140ms var(--claude-ease-out), transform 110ms var(--claude-ease-out);
+  transition: background-color 150ms var(--claude-ease-fluid), color 150ms var(--claude-ease-fluid), transform 130ms var(--claude-ease-spring), box-shadow 150ms var(--claude-ease-fluid);
 }
 
 html[data-dsh-claude-ui] [data-slot='sidebar'] nav button:active {
-  transform: scale(0.985);
+  transform: scale(0.978);
 }
 
 html[data-dsh-claude-ui] [data-slot='sidebar'] [data-row-key^='session:'] {
+  position: relative;
   height: 30px;
+  border-radius: 8px;
+  transition: background-color 150ms var(--claude-ease-fluid), color 150ms var(--claude-ease-fluid), box-shadow 160ms var(--claude-ease-fluid);
 }
 
 html[data-dsh-claude-ui] [data-slot='sidebar'] [data-row-key^='workspace:'] {
+  position: relative;
   height: 32px;
+  border-radius: 8px;
+  transition: background-color 150ms var(--claude-ease-fluid), color 150ms var(--claude-ease-fluid);
 }
 
 html[data-dsh-claude-ui] [data-slot='sidebar'] [data-row-key] {
@@ -227,13 +274,18 @@ html[data-dsh-claude-ui] [data-dsh-claude-sidebar-wide] > button {
   margin: 0 0 4px;
   padding: 4px 10px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 8px;
   background: transparent;
   box-shadow: none;
   color: var(--claude-ink);
   font-size: 13px;
   line-height: 20px;
-  font-weight: 400;
+  font-weight: 450;
+  transition: background-color 150ms var(--claude-ease-fluid), color 150ms var(--claude-ease-fluid), transform 130ms var(--claude-ease-spring);
+}
+
+html[data-dsh-claude-ui] [data-dsh-claude-sidebar-wide] > button:active {
+  transform: scale(0.978);
 }
 
 html[data-dsh-claude-ui] [data-dsh-claude-sidebar-wide] > button > span:first-child > span {
@@ -244,13 +296,21 @@ html[data-dsh-claude-ui] [data-dsh-claude-sidebar-wide] > button > span:first-ch
 
 @media (hover: hover) {
   html[data-dsh-claude-ui] [data-dsh-claude-sidebar-wide] > button:hover {
-    background: var(--claude-hover);
+    background: var(--claude-focus-soft);
+    color: var(--claude-focus-accent);
   }
 }
 
-html[data-dsh-claude-ui] [data-slot='sidebar'] [data-row-key^='session:'][aria-selected='true'],
+html[data-dsh-claude-ui] [data-slot='sidebar'] [data-row-key^='session:'][aria-selected='true'] {
+  background: var(--claude-focus-soft);
+  color: var(--claude-ink);
+  box-shadow: inset 3px 0 0 var(--claude-focus-accent), inset 0 0 0 0.5px color-mix(in srgb, var(--claude-focus-accent) 22%, transparent);
+  font-weight: 540;
+}
+
 html[data-dsh-claude-ui] [data-slot='sidebar'] [data-row-key^='workspace:'][aria-selected='true'] {
   background: var(--claude-selection);
+  box-shadow: inset 2.5px 0 0 color-mix(in srgb, var(--claude-focus-accent) 65%, transparent);
 }
 
 html[data-dsh-claude-ui] [data-conversation-content] {
@@ -277,6 +337,12 @@ html[data-dsh-claude-ui][data-dsh-claude-width='wide'] [data-conversation-conten
   }
 }
 
+/* Subtle warm ambient top wash on the home hero for soft spatial depth. */
+html[data-dsh-claude-ui] [data-conversation-content]:not([data-content-phase='active']) {
+  background-image: var(--claude-ambient-glow);
+  background-repeat: no-repeat;
+}
+
 html[data-dsh-claude-ui] [data-composer-card] {
   border: 0;
   border-radius: 18px;
@@ -285,16 +351,33 @@ html[data-dsh-claude-ui] [data-composer-card] {
   box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 0 0 1px var(--dsw-elevation-stroke-color), 0 10px 28px -6px var(--claude-shadow-color);
   padding-top: 14px;
   gap: 12px;
-  transition: box-shadow 180ms var(--claude-ease-out);
+  transition: box-shadow 200ms var(--claude-ease-fluid), transform 200ms var(--claude-ease-fluid);
 }
 
 html[data-dsh-claude-ui] [data-composer-card]:has([data-composer-input]:focus) {
-  box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 0 0 1px var(--claude-border-strong), 0 12px 32px -6px var(--claude-shadow-color);
+  box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 0 0 1.25px color-mix(in srgb, var(--claude-focus-accent) 52%, var(--claude-border)), 0 0 0 4px color-mix(in srgb, var(--claude-focus-accent) 10%, transparent), 0 14px 34px -8px var(--claude-shadow-color);
 }
 
-/* Harmonize the empty/disabled home submit button with the warm neutral palette. */
+/* Harmonize the empty/disabled home submit button with the warm neutral palette,
+   and make ready-to-send / stop buttons unmistakably vivid focal actions. */
 html[data-dsh-claude-ui] [data-composer-card] button:disabled:not([data-sending]) {
   color: var(--claude-muted);
+}
+
+html[data-dsh-claude-ui] [data-conversation-content]:not([data-content-phase='active']) [data-composer-card] button[type='submit']:not(:disabled),
+html[data-dsh-claude-ui] [data-conversation-content]:not([data-content-phase='active']) [data-composer-card] button[data-sending] {
+  background: var(--claude-focus-accent);
+  color: var(--claude-on-focus);
+  box-shadow: 0 3px 12px -2px var(--claude-focus-glow);
+  transition: background-color 150ms var(--claude-ease-fluid), transform 140ms var(--claude-ease-spring), box-shadow 180ms var(--claude-ease-fluid);
+}
+
+@media (hover: hover) {
+  html[data-dsh-claude-ui] [data-conversation-content]:not([data-content-phase='active']) [data-composer-card] button[type='submit']:not(:disabled):hover {
+    background: var(--claude-focus-hover);
+    transform: translateY(-1px) scale(1.03);
+    box-shadow: 0 6px 16px -3px color-mix(in srgb, var(--claude-focus-accent) 44%, transparent);
+  }
 }
 
 html[data-dsh-claude-ui] [data-composer-input] {
@@ -606,10 +689,10 @@ html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav > div > button:a
 }
 
 html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav > div > button[aria-current='true'] {
-  background: var(--claude-surface-raised);
-  box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 1px 4px -1px var(--claude-shadow-color), 0 0 0 0.5px var(--claude-border);
+  background: var(--claude-focus-soft);
+  box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 2px 8px -3px var(--claude-shadow-color), 0 0 0 0.5px color-mix(in srgb, var(--claude-focus-accent) 26%, transparent);
   color: var(--claude-ink);
-  font-weight: 550;
+  font-weight: 580;
 }
 
 html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav > div > button[aria-current='true']::before {
@@ -617,15 +700,16 @@ html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav > div > button[a
   position: absolute;
   left: 3px;
   top: 50%;
-  width: 2.5px;
-  height: 15px;
+  width: 3px;
+  height: 16px;
   border-radius: 999px;
-  background: var(--claude-accent);
+  background: var(--claude-focus-accent);
+  box-shadow: 0 0 8px var(--claude-focus-glow);
   transform: translateY(-50%);
 }
 
 html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > nav > div > button[aria-current='true'] > svg {
-  color: var(--claude-accent);
+  color: var(--claude-focus-accent);
 }
 
 html[data-dsh-claude-ui] [data-shortcut-modal='settings'] > div:has(> div > [data-slot='settings.action']) {
@@ -773,21 +857,21 @@ html[data-dsh-claude-ui]:has([data-sidebar-right-open] [data-claude-session-deta
 
 @keyframes claude-running-glow {
   0%, 100% {
-    border-color: color-mix(in srgb, var(--claude-accent) 34%, var(--claude-border));
-    box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 0 0 0 color-mix(in srgb, var(--claude-accent) 0%, transparent);
+    border-color: color-mix(in srgb, var(--claude-focus-accent) 32%, var(--claude-border));
+    box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 0 0 0 color-mix(in srgb, var(--claude-focus-accent) 0%, transparent);
   }
   50% {
-    border-color: color-mix(in srgb, var(--claude-accent) 62%, var(--claude-border));
-    box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 0 0 3px color-mix(in srgb, var(--claude-accent) 9%, transparent);
+    border-color: color-mix(in srgb, var(--claude-focus-accent) 68%, var(--claude-border));
+    box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 0 0 3.5px color-mix(in srgb, var(--claude-focus-accent) 12%, transparent);
   }
 }
 
 html[data-dsh-claude-ui] [data-conversation-content] [data-tool][data-state='running']:has([data-terminal]) {
   padding: 8px 14px 12px;
-  border: 1px solid color-mix(in srgb, var(--claude-accent) 40%, var(--claude-border));
-  border-radius: 11px;
+  border: 1px solid color-mix(in srgb, var(--claude-focus-accent) 44%, var(--claude-border));
+  border-radius: 12px;
   background: var(--claude-surface);
-  animation: claude-running-glow 2.4s ease-in-out infinite;
+  animation: claude-running-glow 2.2s ease-in-out infinite;
 }
 
 html[data-dsh-claude-ui] [data-conversation-content] [data-step-process] button[data-process-activity] {
@@ -817,16 +901,16 @@ html[data-dsh-claude-ui] [data-conversation-content] [data-slot='conversation.ch
 }
 
 html[data-dsh-claude-ui] [data-composer-seat] [data-approval-key] {
-  --claude-approval-surface: #fffaf3;
-  --claude-approval-border: #dcc8ae;
-  --claude-approval-label: #805b38;
+  --claude-approval-surface: #fdf7ef;
+  --claude-approval-border: color-mix(in srgb, var(--claude-focus-accent) 32%, var(--claude-border-strong));
+  --claude-approval-label: var(--claude-focus-accent);
   padding-inline: var(--dsh-composer-side-clearance);
 }
 
 html[data-dsh-claude-ui] body[data-ds-dark-theme] [data-composer-seat] [data-approval-key] {
-  --claude-approval-surface: color-mix(in srgb, var(--claude-surface) 76%, var(--claude-accent-soft));
-  --claude-approval-border: color-mix(in srgb, var(--claude-border-strong) 76%, var(--claude-accent));
-  --claude-approval-label: var(--claude-accent);
+  --claude-approval-surface: color-mix(in srgb, var(--claude-surface) 80%, var(--claude-focus-soft));
+  --claude-approval-border: color-mix(in srgb, var(--claude-focus-accent) 40%, var(--claude-border-strong));
+  --claude-approval-label: var(--claude-focus-accent);
 }
 
 html[data-dsh-claude-ui] [data-composer-seat] [data-approval-key] > :has(> [data-approval-scroll]) {
@@ -835,9 +919,10 @@ html[data-dsh-claude-ui] [data-composer-seat] [data-approval-key] > :has(> [data
   container-type: inline-size;
   min-block-size: 141px;
   border-color: var(--claude-approval-border);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--claude-approval-surface);
-  box-shadow: none;
+  box-shadow: inset 0 1px 0 var(--claude-card-highlight), 0 8px 24px -8px var(--claude-shadow-color);
+  animation: claude-settings-section-in 180ms var(--claude-ease-fluid) both;
 }
 
 html[data-dsh-claude-ui] [data-composer-seat] [data-approval-key] :has(+ [data-approval-scroll]) {
@@ -888,18 +973,23 @@ html[data-dsh-claude-ui] [data-composer-seat] [data-approval-scroll] + div {
   flex-wrap: wrap;
   justify-content: flex-end;
   padding: 10px 15px 12px;
-  --dsw-alias-button-primary-fill: var(--claude-ink);
-  --dsw-alias-button-primary-hover: color-mix(in srgb, var(--claude-ink) 86%, var(--claude-surface));
-  --dsw-alias-label-primary-foreground: var(--claude-surface);
+  --dsw-alias-button-primary-fill: var(--claude-focus-accent);
+  --dsw-alias-button-primary-hover: var(--claude-focus-hover);
+  --dsw-alias-label-primary-foreground: var(--claude-on-focus);
 }
 
 html[data-dsh-claude-ui] [data-composer-seat] [data-approval-scroll] + div > button {
   min-block-size: 32px;
   max-inline-size: 100%;
   block-size: auto;
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: 4px 12px;
+  border-radius: 8px;
   overflow-wrap: anywhere;
+  transition: background-color 140ms var(--claude-ease-fluid), transform 130ms var(--claude-ease-spring), box-shadow 160ms var(--claude-ease-fluid);
+}
+
+html[data-dsh-claude-ui] [data-composer-seat] [data-approval-scroll] + div > button:active:not(:disabled) {
+  transform: scale(0.96);
 }
 
 /* Keep the resident composer in view without reopening its input while the

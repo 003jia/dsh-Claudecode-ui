@@ -78,17 +78,23 @@
   min-height: 54px;
   padding: 10px 12px;
   border: 0.5px solid var(--claude-border, var(--dsw-alias-border-l3));
-  border-radius: 10px;
+  border-radius: 11px;
   background: var(--claude-surface, transparent);
   box-shadow: inset 0 1px 0 var(--claude-card-highlight, transparent);
   color: inherit;
   text-align: left;
   cursor: pointer;
-  transition: transform 160ms var(--claude-ease-out, ease), border-color 160ms var(--claude-ease-out, ease), background-color 160ms var(--claude-ease-out, ease), box-shadow 160ms var(--claude-ease-out, ease);
+  animation: claude-fade-up 260ms var(--claude-ease-fluid, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  transition: transform 170ms var(--claude-ease-spring, ease), border-color 160ms var(--claude-ease-fluid, ease), background-color 160ms var(--claude-ease-fluid, ease), box-shadow 180ms var(--claude-ease-fluid, ease);
 }
 
+.suggestion:nth-child(1) { animation-delay: 110ms; }
+.suggestion:nth-child(2) { animation-delay: 145ms; }
+.suggestion:nth-child(3) { animation-delay: 180ms; }
+.suggestion:nth-child(4) { animation-delay: 215ms; }
+
 .suggestion:active:not(:disabled) {
-  transform: scale(0.985);
+  transform: scale(0.98);
 }
 
 .suggestion:disabled {
@@ -97,19 +103,17 @@
 }
 
 .suggestion:focus-visible {
-  outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, currentColor);
+  outline: 2px solid var(--claude-focus-accent, var(--dsw-focus-ring-color, currentColor));
   outline-offset: 2px;
-}
-
-.suggestion:last-child {
-  border-bottom: 0;
+  box-shadow: 0 0 0 4px var(--claude-focus-glow, transparent);
 }
 
 .suggestionGlyph {
   grid-row: 1 / span 2;
-  color: var(--claude-accent, var(--dsw-alias-label-secondary));
+  color: var(--claude-focus-accent, var(--claude-accent, var(--dsw-alias-label-secondary)));
   font-size: 18px;
   line-height: 20px;
+  transition: transform 180ms var(--claude-ease-spring, ease);
 }
 
 .suggestionTitle {
@@ -134,10 +138,13 @@
 
 @media (hover: hover) {
   .suggestion:not(:disabled):hover {
-    transform: translateY(-1.5px);
-    border-color: color-mix(in srgb, var(--claude-accent, currentColor) 40%, var(--claude-border, transparent));
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--claude-focus-accent, currentColor) 44%, var(--claude-border, transparent));
     background: var(--claude-surface-raised, var(--dsw-alias-interactive-bg-hover));
-    box-shadow: inset 0 1px 0 var(--claude-card-highlight, transparent), 0 4px 12px -4px var(--claude-shadow-color, rgba(0, 0, 0, 0.08));
+    box-shadow: inset 0 1px 0 var(--claude-card-highlight, transparent), 0 6px 16px -6px color-mix(in srgb, var(--claude-focus-accent, #000) 18%, var(--claude-shadow-color, rgba(0, 0, 0, 0.08)));
+  }
+  .suggestion:not(:disabled):hover .suggestionGlyph {
+    transform: scale(1.12) translateY(-0.5px);
   }
 }
 

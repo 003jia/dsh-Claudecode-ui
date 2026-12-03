@@ -20,6 +20,17 @@
   }
 }
 
+@keyframes claude-menu-pop-up {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes claude-check-pop {
   from {
     opacity: 0;
@@ -72,9 +83,9 @@
   height: 22px;
   flex: none;
   border-radius: 6px;
-  background: var(--claude-accent-soft);
-  color: var(--claude-accent);
-  transition: background-color 150ms var(--claude-ease-out, ease), transform 160ms var(--claude-ease-spring, ease);
+  background: var(--claude-focus-soft, var(--claude-accent-soft));
+  color: var(--claude-focus-accent, var(--claude-accent));
+  transition: background-color 150ms var(--claude-ease-fluid, ease), color 150ms var(--claude-ease-fluid, ease), transform 170ms var(--claude-ease-spring, ease);
 }
 
 .homeTrigger .triggerBadge {
@@ -85,35 +96,44 @@
 
 @media (hover: hover) {
   .trigger:hover:not(:disabled) {
-    border-color: var(--claude-border-strong);
+    border-color: color-mix(in srgb, var(--claude-focus-accent, var(--claude-accent)) 32%, var(--claude-border-strong));
     background: var(--claude-surface-raised);
-    box-shadow: inset 0 1px 0 var(--claude-card-highlight, transparent), 0 3px 10px -3px var(--claude-shadow-color, rgba(0, 0, 0, 0.08));
+    box-shadow: inset 0 1px 0 var(--claude-card-highlight, transparent), 0 4px 12px -4px var(--claude-shadow-color, rgba(0, 0, 0, 0.08));
   }
   .trigger:hover:not(:disabled) .triggerBadge {
-    transform: scale(1.05);
+    transform: scale(1.07);
   }
 }
 
 .trigger[aria-expanded='true'] {
-  border-color: color-mix(in srgb, var(--claude-accent) 65%, var(--claude-border-strong));
-  background: var(--claude-surface-raised);
-  box-shadow: inset 0 1px 0 var(--claude-card-highlight, transparent), 0 0 0 2.5px color-mix(in srgb, var(--claude-accent) 13%, transparent);
+  border-color: color-mix(in srgb, var(--claude-focus-accent, var(--claude-accent)) 72%, var(--claude-border-strong));
+  background: color-mix(in srgb, var(--claude-focus-soft, var(--claude-accent-soft)) 42%, var(--claude-surface-raised));
+  box-shadow: inset 0 1px 0 var(--claude-card-highlight, transparent), 0 0 0 3px color-mix(in srgb, var(--claude-focus-accent, var(--claude-accent)) 16%, transparent);
 }
 
-.trigger:active:not(:disabled) { transform: scale(0.985); }
+.trigger[aria-expanded='true'] .triggerBadge {
+  background: var(--claude-focus-accent, var(--claude-accent));
+  color: var(--claude-on-focus, var(--claude-on-accent));
+}
+
+.trigger:active:not(:disabled) { transform: scale(0.98); }
 .triggerLabel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chevron {
   display: flex;
   margin-left: auto;
   color: var(--claude-muted);
-  transition: transform 200ms var(--claude-ease-spring, ease), color 140ms var(--claude-ease-out, ease);
+  transition: transform 200ms var(--claude-ease-spring, ease), color 140ms var(--claude-ease-fluid, ease);
 }
 .chevron[data-open='true'] {
   transform: rotate(180deg);
-  color: var(--claude-accent);
+  color: var(--claude-focus-accent, var(--claude-accent));
 }
 .trigger:disabled { opacity: 0.65; cursor: default; }
-.trigger:focus-visible { outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color); outline-offset: 2px; }
+.trigger:focus-visible {
+  outline: 2px solid var(--claude-focus-accent, var(--dsw-focus-ring-color));
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--claude-focus-glow, transparent);
+}
 
 :global(html[data-dsh-claude-ui]) .menu {
   --dsw-menu-surface-fill: var(--claude-glass-bg, var(--claude-surface));
@@ -122,23 +142,62 @@
   width: max-content;
   max-width: min(312px, calc(100vw - 24px));
   padding: 6px;
-  border-radius: 12px;
+  border-radius: 13px;
   border: 0.5px solid var(--claude-menu-border);
   background: var(--claude-glass-bg, var(--claude-surface));
-  backdrop-filter: blur(16px) saturate(1.15);
-  -webkit-backdrop-filter: blur(16px) saturate(1.15);
-  box-shadow: inset 0 1px 0 var(--claude-card-highlight, transparent), 0 14px 36px -6px var(--claude-menu-shadow);
+  backdrop-filter: blur(18px) saturate(1.18);
+  -webkit-backdrop-filter: blur(18px) saturate(1.18);
+  box-shadow: inset 0 1px 0 var(--claude-card-highlight, transparent), 0 16px 40px -8px var(--claude-menu-shadow);
   color: var(--claude-secondary);
-  animation: claude-menu-pop 170ms var(--claude-ease-out, ease) both;
+  transform-origin: top left;
+  animation: claude-menu-pop 175ms var(--claude-ease-fluid, ease) both;
+}
+
+:global(html[data-dsh-claude-ui]) .menu[data-anchor-side='top'] {
+  transform-origin: bottom left;
+  animation-name: claude-menu-pop-up;
 }
 
 .menuBody {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-height: 0;
+  max-height: var(--claude-mode-menu-body-max-h, 346px);
+  overflow: hidden;
+}
+
+.optionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--claude-border) transparent;
+}
+
+.optionsList::-webkit-scrollbar {
+  width: 5px;
+}
+
+.optionsList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.optionsList::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--claude-border);
+}
+
+.optionsList::-webkit-scrollbar-thumb:hover {
+  background: var(--claude-border-strong);
 }
 
 .title {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -166,7 +225,8 @@
   transition: background-color 140ms var(--claude-ease-out, ease);
 }
 .option[data-selected='true'] {
-  background: var(--claude-menu-selected);
+  background: var(--claude-focus-soft, var(--claude-menu-selected));
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--claude-focus-accent, var(--claude-accent)) 22%, transparent);
 }
 
 :global(html[data-dsh-claude-ui]) .menu .option [role='menuitem'],
@@ -175,12 +235,18 @@
   min-height: 36px;
   padding: 6px 8px;
   border-radius: 8px;
-  transition: background-color 130ms var(--claude-ease-out, ease), transform 110ms var(--claude-ease-out, ease);
+  transition: background-color 140ms var(--claude-ease-fluid, ease), transform 130ms var(--claude-ease-spring, ease);
+}
+
+@media (hover: hover) {
+  :global(html[data-dsh-claude-ui]) .menu .option [role='menuitem']:hover:not(:disabled) {
+    transform: translateX(1.5px);
+  }
 }
 
 :global(html[data-dsh-claude-ui]) .menu .option [role='menuitem']:active:not(:disabled),
 :global(html[data-dsh-claude-ui]) .menu .custom [role='menuitem']:active:not(:disabled) {
-  transform: scale(0.988);
+  transform: scale(0.985);
 }
 
 .optionContent {
@@ -201,12 +267,12 @@
   border-radius: 7px;
   background: var(--claude-surface-muted);
   color: var(--claude-secondary);
-  transition: background-color 140ms var(--claude-ease-out, ease), color 140ms var(--claude-ease-out, ease);
+  transition: background-color 140ms var(--claude-ease-fluid, ease), color 140ms var(--claude-ease-fluid, ease), transform 150ms var(--claude-ease-spring, ease);
 }
 
 .optionBadge[data-selected='true'] {
-  background: var(--claude-accent-soft);
-  color: var(--claude-accent);
+  background: var(--claude-focus-accent, var(--claude-accent));
+  color: var(--claude-on-focus, var(--claude-on-accent));
 }
 
 .option[data-disabled='true'] .optionBadge {
@@ -272,30 +338,32 @@
   height: 20px;
   flex: none;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--claude-accent) 14%, transparent);
-  color: var(--claude-accent);
-  animation: claude-check-pop 180ms var(--claude-ease-spring, ease) both;
+  background: color-mix(in srgb, var(--claude-focus-accent, var(--claude-accent)) 16%, transparent);
+  color: var(--claude-focus-accent, var(--claude-accent));
+  animation: claude-check-pop 190ms var(--claude-ease-spring, ease) both;
 }
 
 .separator {
+  flex: none;
   margin: 4px 4px;
   height: 1px;
   background: color-mix(in srgb, var(--claude-border) 78%, transparent);
 }
 
 .custom {
-  color: var(--claude-accent);
+  flex: none;
+  color: var(--claude-focus-accent, var(--claude-accent));
 }
 
 .custom [role='menuitem'] {
-  color: var(--claude-accent);
+  color: var(--claude-focus-accent, var(--claude-accent));
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 550;
 }
 
 @media (hover: hover) {
   :global(html[data-dsh-claude-ui]) .menu .custom [role='menuitem']:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--claude-accent-soft) 68%, transparent);
+    background: var(--claude-focus-soft, var(--claude-accent-soft));
   }
 }
 
@@ -307,8 +375,8 @@
   height: 24px;
   flex: none;
   border-radius: 7px;
-  background: var(--claude-accent-soft);
-  color: var(--claude-accent);
+  background: var(--claude-focus-soft, var(--claude-accent-soft));
+  color: var(--claude-focus-accent, var(--claude-accent));
 }
 
 .customLabel {
@@ -326,6 +394,7 @@
 }
 
 .explanation {
+  flex: none;
   margin: 2px 2px 4px;
   padding: 6px 9px;
   border-radius: 7px;

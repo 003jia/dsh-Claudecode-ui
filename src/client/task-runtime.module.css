@@ -31,11 +31,30 @@
 .stop, .toolbar button, .link, .file {
   min-height: 32px;
   border: 1px solid var(--claude-border);
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--claude-surface);
   color: var(--claude-ink);
   font: inherit;
   cursor: pointer;
+  transition: background-color 140ms var(--claude-ease-fluid, ease), color 140ms var(--claude-ease-fluid, ease), border-color 140ms var(--claude-ease-fluid, ease), transform 130ms var(--claude-ease-spring, ease), box-shadow 160ms var(--claude-ease-fluid, ease);
+}
+
+.stop {
+  border-color: transparent;
+  background: var(--claude-focus-accent);
+  color: var(--claude-on-focus);
+  box-shadow: 0 3px 10px -2px var(--claude-focus-glow);
+  font-weight: 550;
+}
+
+.stop:hover:not(:disabled) {
+  background: var(--claude-focus-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px -2px color-mix(in srgb, var(--claude-focus-accent) 44%, transparent);
+}
+
+.stop:active:not(:disabled), .toolbar button:active {
+  transform: scale(0.96);
 }
 
 .stop, .toolbar button {
@@ -44,18 +63,28 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding-inline: 9px;
+  padding-inline: 10px;
   white-space: nowrap;
 }
 
-.stop:disabled { opacity: .6; cursor: default; }
-.stopIcon { width: 9px; height: 9px; border: 1px solid currentColor; border-radius: 2px; }
-.stop:hover:not(:disabled), .toolbar button:hover, .link:hover, .file:hover { background: var(--claude-hover); }
+.stop:disabled { opacity: .55; cursor: default; box-shadow: none; }
+.stopIcon { width: 9px; height: 9px; border: 1.5px solid currentColor; border-radius: 2px; }
+.toolbar button:hover, .link:hover, .file:hover { background: var(--claude-hover); }
 
 .toolbar { gap: 6px; position: relative; font-size: 12px; }
-.toolbar button { border-color: transparent; background: transparent; padding-inline: 7px; }
+.toolbar button { border-color: transparent; background: transparent; padding-inline: 8px; }
+.toolbar button[aria-pressed='true'],
+.toolbar button[aria-expanded='true'] {
+  background: var(--claude-focus-soft);
+  color: var(--claude-focus-accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--claude-focus-accent) 30%, transparent);
+}
 .toolbar .detailsButton { background: transparent; }
-.toolbar[data-attention] .detailsButton { color: var(--claude-accent-hover); }
+.toolbar[data-attention] .detailsButton {
+  background: var(--claude-focus-soft);
+  color: var(--claude-focus-accent);
+  font-weight: 550;
+}
 .openError {
   position: absolute;
   inset-block-start: calc(100% + 4px);
@@ -128,8 +157,9 @@
 .delta span:first-child { color: var(--dsw-alias-state-success-primary, #46745b); }
 .delta span:last-child { color: var(--dsw-alias-state-error-primary, #a04b38); }
 .stop:focus-visible, .toolbar button:focus-visible, .link:focus-visible, .file:focus-visible, .browseFiles:focus-visible {
-  outline: 2px solid var(--dsw-focus-ring-color);
-  outline-offset: 1px;
+  outline: 2px solid var(--claude-focus-accent, var(--dsw-focus-ring-color));
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--claude-focus-glow, transparent);
 }
 
 .state {
@@ -145,14 +175,14 @@
   font-size: 9px;
   line-height: 1;
 }
-.state[data-state='running'], .state[data-state='in_progress'] { border-inline-end-color: transparent; color: var(--claude-accent); }
+.state[data-state='running'], .state[data-state='in_progress'] { border-inline-end-color: transparent; color: var(--claude-focus-accent, var(--claude-accent)); }
 .state[data-state='completed'] { color: var(--dsw-alias-state-success-primary, #46745b); }
 .state[data-state='error'] { color: var(--dsw-alias-state-error-primary, #a04b38); }
 .state[data-state='running'] { animation: turn 1s linear infinite; }
 @keyframes turn { to { transform: rotate(360deg); } }
 
 .meter { overflow: hidden; height: 4px; border-radius: 999px; background: var(--claude-surface-muted); }
-.meter span { display: block; height: 100%; border-radius: inherit; background: var(--claude-accent); transition: width 280ms var(--claude-ease-out, ease); }
+.meter span { display: block; height: 100%; border-radius: inherit; background: var(--claude-focus-accent, var(--claude-accent)); transition: width 280ms var(--claude-ease-fluid, ease); }
 
 @media (max-width: 1100px) { .detailsButton span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .state[data-state='running'] { animation: none; } }

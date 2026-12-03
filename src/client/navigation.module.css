@@ -110,15 +110,21 @@
 .action {
   flex: none;
   min-height: 34px;
-  padding: 6px 13px;
-  border: 0.5px solid var(--claude-border, var(--dsw-alias-border-l3));
+  padding: 6px 14px;
+  border: 0.5px solid color-mix(in srgb, var(--claude-focus-accent, var(--claude-border)) 36%, var(--claude-border));
   border-radius: var(--dsw-radius-md, 10px);
-  background: var(--claude-surface, var(--dsw-alias-bg-layer-2));
-  color: var(--claude-ink, var(--dsw-alias-label-primary));
+  background: var(--claude-focus-soft, var(--claude-surface));
+  color: var(--claude-focus-accent, var(--claude-ink));
   font: inherit;
   font-size: 12px;
+  font-weight: 550;
   line-height: 20px;
   cursor: pointer;
+  transition: background-color 150ms var(--claude-ease-fluid, ease), color 150ms var(--claude-ease-fluid, ease), transform 130ms var(--claude-ease-spring, ease), box-shadow 160ms var(--claude-ease-fluid, ease);
+}
+
+.action:active:not(:disabled) {
+  transform: scale(0.96);
 }
 
 .action:disabled {
@@ -129,8 +135,9 @@
 .action:focus-visible,
 .back:focus-visible,
 .dismiss:focus-visible {
-  outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, currentColor);
-  outline-offset: 3px;
+  outline: 2px solid var(--claude-focus-accent, var(--dsw-focus-ring-color, currentColor));
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--claude-focus-glow, transparent);
 }
 
 .notice,
@@ -178,18 +185,18 @@
   box-sizing: border-box;
   width: min(380px, calc(100vw - 44px));
   padding: 13px 16px;
-  border: 0.5px solid var(--claude-border, var(--dsw-alias-border-l2));
+  border: 0.5px solid var(--claude-menu-border, var(--claude-border));
   border-radius: var(--dsw-radius-lg, 14px);
   background: var(--claude-glass-bg, var(--claude-surface, var(--dsw-alias-bg-layer-2)));
-  backdrop-filter: blur(14px) saturate(1.12);
-  -webkit-backdrop-filter: blur(14px) saturate(1.12);
+  backdrop-filter: blur(18px) saturate(1.18);
+  -webkit-backdrop-filter: blur(18px) saturate(1.18);
   color: var(--claude-ink, var(--dsw-alias-label-primary));
-  box-shadow: inset 0 1px 0 var(--claude-card-highlight, transparent), var(--dsw-elevation-panel);
+  box-shadow: inset 0 1px 0 var(--claude-card-highlight, transparent), 0 14px 36px -6px var(--claude-menu-shadow, rgba(46, 35, 22, 0.14));
   font-family: var(--dsw-font-family, inherit);
   font-size: 13px;
   line-height: 22px;
   pointer-events: auto;
-  animation: claude-toast-in 200ms var(--claude-ease-out, ease) both;
+  animation: claude-toast-in 200ms var(--claude-ease-fluid, ease) both;
 }
 
 .dismiss {
@@ -205,7 +212,10 @@
 
 @media (hover: hover) {
   .action:not(:disabled):hover {
-    background: var(--claude-surface-muted, var(--dsw-alias-interactive-bg-hover));
+    background: var(--claude-focus-accent, var(--claude-surface-muted));
+    color: var(--claude-on-focus, var(--claude-ink));
+    box-shadow: 0 4px 12px -2px var(--claude-focus-glow, transparent);
+    transform: translateY(-1px);
   }
 
   .back:hover,

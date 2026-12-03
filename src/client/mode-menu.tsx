@@ -1,5 +1,5 @@
 /** Sidebar presentation modes, using the native menu and persisted UI preferences. */
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import type { Context } from '@deepseek-ai/cordis'
 import { Menu, MenuItemButton } from '@deepseek-ai/dsh-client-ui-primitives'
@@ -7,6 +7,7 @@ import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
 import { presetDisplayText, type PresetDisplaySource, type PresetDisplayText } from '@deepseek-ai/dsh-agent-preset-registry/display'
 import type {} from '@deepseek-ai/dsh-client-ui-agent-preset/client'
 import { createModeCatalog, type ModeCatalogState } from './mode-catalog.ts'
+import { computeModeMenuPlacement, type ModeMenuPlacement } from './mode-menu-placement.ts'
 import type { ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
 import { openNativeSettingsSection } from './account-menu.tsx'
@@ -62,13 +63,42 @@ function Dropdown({ usePreferences, useModeCatalog, saveMode, loadModes, selectP
   const preferences = usePreferences(value => value)
   const state = useModeCatalog(value => value)
   const [open, setOpen] = useState(false)
+  const [placement, setPlacement] = useState<ModeMenuPlacement>({ side: 'bottom', bodyMaxHeight: 346 })
   const [error, setError] = useState<'failed' | 'openFailed' | null>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const optionsRef = useRef<HTMLDivElement>(null)
   const alive = useRef(true)
   const pending = useRef(false)
+  const measurePlacement = useCallback((): void => {
+    const trigger = triggerRef.current
+    if (trigger === null) return
+    const next = computeModeMenuPlacement(trigger.getBoundingClientRect(), window.innerHeight)
+    setPlacement(current => current.side === next.side && current.bodyMaxHeight === next.bodyMaxHeight ? current : next)
+  }, [])
   useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
   useEffect(() => { void loadModes() }, [loadModes])
   useEffect(() => { if (!wide) setOpen(false) }, [wide])
   useEffect(() => { setOpen(false); setError(null) }, [state.sessionId])
+  useEffect(() => {
+    if (!open) return
+    measurePlacement()
+    const onResize = (): void => { measurePlacement() }
+    const onScroll = (event: Event): void => {
+      if (event.target instanceof Element && event.target.closest('[data-dsh-claude-mode-menu]') !== null) return
+      measurePlacement()
+    }
+    window.addEventListener('resize', onResize)
+    window.addEventListener('scroll', onScroll, true)
+    return () => {
+      window.removeEventListener('resize', onResize)
+      window.removeEventListener('scroll', onScroll, true)
+    }
+  }, [open, measurePlacement])
+  useEffect(() => {
+    if (!open) return
+    const selectedRow = optionsRef.current?.querySelector<HTMLElement>('[data-selected="true"]')
+    selectedRow?.scrollIntoView?.({ block: 'nearest' })
+  }, [open, state.current, state.options.length])
   const chosen = state.options.find(option => option.id === state.current)
   const label = chosen ? displayPreset(chosen).name : state.current || t('label')
   const blocked = state.blocked === 'started' ? t('started') : state.blocked === 'read-only' ? t('readOnly') : state.blocked === 'no-session' ? t('noSession') : null
@@ -92,54 +122,66 @@ function Dropdown({ usePreferences, useModeCatalog, saveMode, loadModes, selectP
     setOpen(false); setError(null)
     void openCustom().catch(() => { if (alive.current) setError('openFailed') })
   }
+  const bodyStyle = { '--claude-mode-menu-body-max-h': `${placement.bodyMaxHeight}px` } as CSSProperties
   return <>
-    <Menu open={open} onClose={() => { setOpen(false) }} portal minWidthFromAnchor compact
+    <Menu open={open} onClose={() => { setOpen(false) }} side={placement.side} portal minWidthFromAnchor compact
       className={css.anchor} listClassName={css.menu}
-      anchor={<button type="button" className={home ? `${css.trigger} ${css.homeTrigger}` : css.trigger} data-dsh-claude-mode-trigger={home ? undefined : ''}
+      anchor={<button ref={triggerRef} type="button" className={home ? `${css.trigger} ${css.homeTrigger}` : css.trigger} data-dsh-claude-mode-trigger={home ? undefined : ''}
         data-dsh-claude-home-mode-trigger={home ? '' : undefined}
         title={`${t('label')}：${label}`}
         aria-label={`${t('label')}：${label}`} aria-haspopup="menu" aria-expanded={open}
         aria-disabled={state.busy || undefined} aria-busy={state.busy}
-        onClick={() => { if (!state.busy) { setOpen(!open); if (!open) void loadModes() } }}>
+        onClick={() => {
+          if (state.busy) return
+          if (!open) {
+            measurePlacement()
+            setOpen(true)
+            void loadModes()
+          } else {
+            setOpen(false)
+          }
+        }}>
         <span className={css.triggerBadge} aria-hidden="true">
           <Glyph kind={state.current === 'cordis' ? 'create' : 'standard'} size={home ? 12 : 14} />
         </span>
         <span className={css.triggerLabel}>{label}</span>
         <span className={css.chevron} data-open={open}><Glyph kind="chevron" size={12} /></span>
       </button>}>
-      <div className={css.menuBody} data-dsh-claude-mode-menu="">
+      <div className={css.menuBody} data-dsh-claude-mode-menu="" style={bodyStyle}>
         <div className={css.title}>
           <span>{t('title')}</span>
           {state.options.length > 0 && <span className={css.titleCount}>{state.options.length}</span>}
         </div>
         {blocked && <div className={css.explanation}>{blocked}</div>}
-        {state.options.map(option => {
-          const copy = displayPreset(option)
-          const selected = state.current === option.id
-          const disabled = state.busy || !state.writable || option.broken !== undefined || option.blockedByCodingTools
-          const statusHint = option.broken !== undefined ? t('broken') : option.blockedByCodingTools ? t('codingTools') : null
-          return <div key={option.id} className={css.option} data-selected={selected} data-disabled={disabled || undefined}>
-            <MenuItemButton current={selected} disabled={disabled}
-              onSelect={() => { void choose(option.id) }}>
-              <span className={css.optionContent} title={option.broken ?? (option.blockedByCodingTools ? t('codingTools') : copy.description)}>
-                <span className={css.optionBadge} data-selected={selected} aria-hidden="true">
-                  <Glyph kind={option.id === 'cordis' ? 'create' : 'standard'} size={14} />
-                </span>
-                <span className={css.copy}>
-                  <span className={css.nameRow}>
-                    <span className={css.name}>{copy.name}</span>
-                    {statusHint !== null && <span className={css.hintPill}>{statusHint}</span>}
+        <div ref={optionsRef} className={css.optionsList} data-dsh-claude-mode-options="">
+          {state.options.map(option => {
+            const copy = displayPreset(option)
+            const selected = state.current === option.id
+            const disabled = state.busy || !state.writable || option.broken !== undefined || option.blockedByCodingTools
+            const statusHint = option.broken !== undefined ? t('broken') : option.blockedByCodingTools ? t('codingTools') : null
+            return <div key={option.id} className={css.option} data-selected={selected} data-disabled={disabled || undefined}>
+              <MenuItemButton current={selected} disabled={disabled}
+                onSelect={() => { void choose(option.id) }}>
+                <span className={css.optionContent} title={option.broken ?? (option.blockedByCodingTools ? t('codingTools') : copy.description)}>
+                  <span className={css.optionBadge} data-selected={selected} aria-hidden="true">
+                    <Glyph kind={option.id === 'cordis' ? 'create' : 'standard'} size={14} />
                   </span>
-                  {statusHint === null && copy.description && <span className={css.desc} aria-hidden="true">{copy.description}</span>}
+                  <span className={css.copy}>
+                    <span className={css.nameRow}>
+                      <span className={css.name}>{copy.name}</span>
+                      {statusHint !== null && <span className={css.hintPill}>{statusHint}</span>}
+                    </span>
+                    {statusHint === null && copy.description && <span className={css.desc} aria-hidden="true">{copy.description}</span>}
+                  </span>
+                  {selected && <span className={css.checkBadge} aria-hidden="true"><Glyph kind="check" size={13} /></span>}
                 </span>
-                {selected && <span className={css.checkBadge} aria-hidden="true"><Glyph kind="check" size={13} /></span>}
-              </span>
-            </MenuItemButton>
-          </div>
-        })}
-        {state.options.length === 0 && <div className={css.explanation}>{t(state.status === 'loading' ? 'loading' : 'empty')}</div>}
-        {state.error && <div className={css.explanation} role="alert">{state.error}</div>}
-        {state.status === 'error' && <div className={css.custom}><MenuItemButton onSelect={() => { void loadModes() }}>{t('retry')}</MenuItemButton></div>}
+              </MenuItemButton>
+            </div>
+          })}
+          {state.options.length === 0 && <div className={css.explanation}>{t(state.status === 'loading' ? 'loading' : 'empty')}</div>}
+          {state.error && <div className={css.explanation} role="alert">{state.error}</div>}
+          {state.status === 'error' && <div className={css.custom}><MenuItemButton onSelect={() => { void loadModes() }}>{t('retry')}</MenuItemButton></div>}
+        </div>
         <div className={css.separator} role="separator" />
         <div className={css.custom}><MenuItemButton onSelect={custom}>
           <span className={css.optionContent}>

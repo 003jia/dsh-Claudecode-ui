@@ -50,9 +50,10 @@ html[data-dsh-claude-ui] [data-conversation-content] [data-sample='bash'] [class
 }
 
 html[data-dsh-claude-ui] [data-conversation-content] [data-sample='bash']:focus-visible {
-  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color);
+  outline: 2px solid var(--claude-focus-accent);
   outline-offset: -2px;
   border-radius: 8px;
+  box-shadow: 0 0 0 3px var(--claude-focus-glow);
 }
 
 html[data-dsh-claude-ui] [data-conversation-content] [data-sample='bash'] + div > [data-terminal] {
@@ -179,8 +180,9 @@ html[data-dsh-claude-ui] [data-conversation-content] [data-sample='bash'] + div 
 }
 
 html[data-dsh-claude-ui] [data-conversation-content] [data-sample='bash'] + div :is(:is([class$='_copyButton'], [class*='_copyButton_']), button):focus-visible {
-  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color);
+  outline: 2px solid var(--claude-focus-accent);
   outline-offset: 1px;
+  box-shadow: 0 0 0 3px var(--claude-focus-glow);
 }
 
 /* Failed/background/spilled calls without terminal material keep native
