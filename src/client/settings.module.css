@@ -137,7 +137,7 @@
    current live theme; it is never executed or injected into a conversation. */
 .themeChoice[data-theme-choice='light'],
 .systemHalf[data-tone='light'] {
-  --preview-bg: #fffefa;
+  --preview-bg: #ffffff;
   --preview-ink: #49453e;
   --preview-border: #e6e2db;
   --preview-keyword: #8b6db0;

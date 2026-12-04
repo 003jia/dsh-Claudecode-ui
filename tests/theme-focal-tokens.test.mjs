@@ -7,10 +7,12 @@ import { dirname, join } from 'node:path'
 const clientDir = join(dirname(fileURLToPath(import.meta.url)), '../src/client')
 const readCss = (name) => readFileSync(join(clientDir, name), 'utf8')
 
-test('design.css defines soft warm base tokens and distinct focal button accent tokens for light and dark themes', () => {
+test('design.css defines white light surfaces and distinct focal button accent tokens for both themes', () => {
   const css = readCss('design.css')
   for (const token of [
-    '--claude-canvas: #f8f5ef;',
+    '--claude-canvas: #ffffff;',
+    '--claude-sidebar: #ffffff;',
+    '--claude-ambient-glow: none;',
     '--claude-canvas: #1e1d1a;',
     '--claude-focus-accent: #d95f39;',
     '--claude-focus-accent: #ee7f58;',

@@ -1,112 +1,113 @@
 {
-  "version": "0.1.24",
-  "clientSha256": "18418e90fd70562dd855b635d3f150c636ce14ea1530739f84ef2a801ca0797f",
+  "version": "0.1.33",
+  "clientSha256": "816bba62085638ad9e22addf890d875b941b3fb676c0e8b90592285a72ade35b",
   "captures": [
     {
       "file": "01-home.png",
-      "description": "创造模式首页，紧凑侧栏与原生输入框",
+      "description": "纯白创造模式首页，原生输入框聚焦后显示橘色描边",
       "width": 1440,
       "height": 960,
-      "sha256": "cf4916da17d4c24ffa6d89092497fa0bc1e5531b67091d58094dd6f904c24d2e"
+      "sha256": "47854abff317eae772fcb64306ffc873fe333e9c88018b9cb6d0dbc05e33823b"
     },
     {
       "file": "02-modes.png",
       "description": "首页读取原生预设目录的工作模式菜单",
       "width": 1440,
       "height": 960,
-      "sha256": "53eee5efc410966e0011cda629a1aa0b11da3409191d759b20c41948a0688cbf"
+      "sha256": "bfe5366903492ac6f77d9717c9ca937ec9f793a71035be45b5129f44ecbc9cd8"
     },
     {
       "file": "03-delivery.png",
       "description": "连续回复、交付文件与会话输入区",
       "width": 1440,
       "height": 960,
-      "sha256": "129662eaeff92e30ef2bccf31588da8164253b45c4e3dc62dc4cc97e87cc1da6"
+      "sha256": "be164696bbcd565d3fadf3b3c63920520c5aa237fa78ab06521eef32f0251fad"
     },
     {
       "file": "04-terminal.png",
       "description": "原生命令卡片，分开显示命令、输出、工作目录与退出状态",
       "width": 1440,
       "height": 960,
-      "sha256": "e9e8af41352e27274fa88ceecd9c340df6c36f028af12a0f41092b15939e5e45"
+      "sha256": "39fd477933623a0bf86fbe7ad340fe6980db24d8cb6d890d1f8755d199a3e7c7"
     },
     {
       "file": "05-context.png",
       "description": "300px 原生详情侧栏与完整上下文分类",
       "width": 1440,
       "height": 960,
-      "sha256": "610445fe94a4646217234ef38064ef3b4489197aa5e1cd3f2b307e8db756833d"
+      "sha256": "d8b2a826990cb463f3021d72f7cc033aea10a741b1a786901286d502cf87e2ac"
     },
     {
       "file": "06-context-tools.png",
       "description": "可展开的全部工具定义明细；示例数据通过原生投影提供",
       "width": 1440,
       "height": 960,
-      "sha256": "a49da2613de0cad0a9c93ff9e34f056b59a079c36ca86e56a710e450a3a0d29d"
+      "sha256": "47bcf2c432e1ae4b1cd052b3e90863503f10c667bcb74631f523813eaef094aa"
     },
     {
       "file": "07-dark.png",
       "description": "深色主题，包含已选中会话和上下文详情",
       "width": 1440,
       "height": 960,
-      "sha256": "4c4e0122ef408083e939eee01f5147c027ab0fe90c5bd1ad9a30cbad54f6202b"
+      "sha256": "d92eedcb9e18626482355496f7763fbf9c8fb12e8cb63f400135b647f48f2ec6"
     },
     {
       "file": "08-account.png",
       "description": "macOS 平台条件演示：折叠侧栏后的独立头像与原生账户菜单",
       "width": 1440,
       "height": 960,
-      "sha256": "de5c08123f0a10f27d28718796b41c260a88c6f30896d31046220c45acf56345"
+      "sha256": "b72887a14499987f326ca8905f5d0f01101f95583e12df64f18e8d14496317d0"
     },
     {
       "file": "09-approval.png",
       "description": "真实原生等待审批状态；操作仅写入临时演示项目",
       "width": 1440,
       "height": 960,
-      "sha256": "d038adf2ab3eccb4ae829481ec1d96ebf7dc4c34f02ef0ee880751f6929621d2"
+      "sha256": "973c6a8df2e814a6322499894673075e6171ee00f47802decc239ea9923a82d6"
     },
     {
       "file": "10-running.png",
       "description": "原生命令执行中状态与停止入口；模型响应来自明确的本地回放",
       "width": 1440,
       "height": 960,
-      "sha256": "169ca4405b5a0c408bca541832541010725253a77cc4560a3bbc4f316b5d574e"
+      "sha256": "c5224f37c94854ae1b41af259cc06b078ff61fb1456420ff8036bef73223ce9d"
     },
     {
       "file": "11-command-complete.png",
       "description": "命令完成后原生输出区显示实际 stdout 与完成状态",
       "width": 1440,
       "height": 960,
-      "sha256": "91630fc2b8d8e6d083a6ed58a10fccd941a6d3e69b1b88ea9bf70e439cf84bbd"
+      "sha256": "ee6ee447487f0895b477366534e4fbbf0dc9c6b772cd0c6de503ce7643d7acf6"
     },
     {
       "file": "12-toolbar-wide.png",
       "description": "1440px 窗口中的原生输入区：权限、统计、模型和上下文保持同一行",
       "width": 844,
       "height": 106,
-      "sha256": "218599591d16c031657301103639a833ae011de2aca5965a6760e2592a918847"
+      "sha256": "7b0a7beee655f9804f14b4ddb4b5f5e80f4b20db4b3a7c178c7fe86858e5fbd4"
     },
     {
       "file": "13-toolbar-narrow.png",
       "description": "520px 窗口中的原生输入区：统计以图标展示，模型与上下文保持同一行；macOS 平台标记为演示条件",
       "width": 520,
       "height": 106,
-      "sha256": "8422813da80ba9c21535591a159b6ac637ab2cd9dfcac76281e3c45f0b6a8072"
+      "sha256": "c94c22c2c770dc43b5ada7b196b57ca5910d946d6f0c8b832540e561f72ab42c"
     },
     {
       "file": "14-narrow.png",
       "description": "520px 窄窗口完整布局；同一原生会话和折叠侧栏",
       "width": 520,
       "height": 960,
-      "sha256": "3e5ea5c640fa1ba970525387e6907e789d5eb355fd916591d85ec0ff66591375"
+      "sha256": "5c15b259aa538f6465cfeb7bede08ec1d05545d6b89b40f3857dd4dcaa12911d"
     }
   ],
   "notes": [
-    "真实隔离 DSH 0.2.2-alpha.2 Web/Loader 加载当前 0.1.24 构建；并非设计稿或静态 HTML 模拟。",
-    "会话来自官方测试快照，项目名、会话文案和工作区为公开演示资料；截图中的旧日期来自回放记录。未读取私人会话、账号或凭据。",
+    "真实隔离 DSH 0.2.2-alpha.2 Web/Loader 加载当前 0.1.33 构建，展示纯白画布、橘色强调和原生交互；不是设计稿或静态 HTML 模拟。",
+    "01 首页实际聚焦原生输入框，保留焦点描边，截图隐藏 caret 并移开鼠标；body、侧栏与四处背景像素均验证为纯白，首页背景无渐变。07 保留真实深色主题。",
+    "会话来自官方测试快照，项目名、文案和工作区是公开演示资料；旧日期来自回放记录。未读取私人会话、账号或凭据。",
     "上下文分项由原生估算与明确的示例投影共同演示；MCP/其他工具定义条目为 fixture，不代表真实供应商计费或当前桌面的上下文统计。",
-    "模型响应使用本地 keyless replay；09–11 的审批与命令由原生 DSH 在本次临时示例目录执行，未请求真实模型。运行图展示执行状态，结算后显示实际 stdout。",
-    "08、13、14 显式设置 darwin 平台标记，以展示 macOS 折叠侧栏头像和相同原生布局；这不是正式 Electron 客户端整体验收。",
-    "12、13 是由浏览器按实际输入区边界直接截取的局部图，无图片重绘或产品 DOM 样式替换。14 为相同 520px 窗口全页。"
+    "模型响应使用本地 keyless replay；09–11 的审批与命令由原生 DSH 在临时示例目录执行。运行图展示执行状态，结算后显示实际 stdout。",
+    "08、13、14 显式设置 darwin 平台标记，展示折叠侧栏头像和相同原生布局；这不是正式 Electron 或已安装 DSH 0.2.3-alpha.2 的整体验收。",
+    "12、13 是浏览器按实际输入区边界直接截取的局部图，无图片重绘或产品 DOM 样式替换。14 为同一 520px 窗口全页。"
   ]
 }
